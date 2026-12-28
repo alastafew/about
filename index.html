@@ -1,250 +1,471 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-rig-built="2026-12">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Alex Astafyev — Application Engineer. Device Integration, Product & Partner Support, Networked AV/UC.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
-<title>Alex Astafyev | Application Engineer</title>
-<style>
-:root{
-  --bg:#ffffff;
-  --paper:#ffffff;
-  --surface:#f9f9fb;
-  --surface-tint:#f0eaf8;
-  --ink:#1d1d1f;
-  --ink-strong:#000000;
-  --role:#515154;
-  --lead:#33434e;
-  --list:#40515c;
-  --muted:#6b6b70;
-  --line:#e5e5ea;
-  --border-btn:#c6c6c8;
-  --accent:#7b4f9e;
-  --accent-hover:#5a2e8a;
-  --pill-ink:#5a2e8a;
-  --brand-grad:linear-gradient(135deg,#5a3087,#9b6fc7);
-  --shadow:0 5px 20px rgba(20,37,50,.04);
-  --max:1080px;
-}
-
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#0d1117;
-    --paper:#161b22;
-    --surface:#161b22;
-    --surface-tint:#1f192b;
-    --ink:#f0f6fc;
-    --ink-strong:#ffffff;
-    --role:#c9d1d9;
-    --lead:#c9d1d9;
-    --list:#b1bac4;
-    --muted:#8b949e;
-    --line:#30363d;
-    --border-btn:#30363d;
-    --accent:#a371f7;
-    --accent-hover:#8957e5;
-    --pill-ink:#d2a8ff;
-    --brand-grad:linear-gradient(135deg,#b388ff,#d2a8ff);
-    --shadow:0 5px 20px rgba(0,0,0,.35);
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" sizes="any">
+<title>Alex Astafew | Application Engineer</title>
+<meta name="description" content="Application engineering and control systems specialist with 10+ years integrating networked devices, validating vendor APIs and supporting teams that deploy and operate them.">
+<meta name="author" content="Alex Astafew">
+<meta name="robots" content="index, follow">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://alastafew.github.io/">
+<link rel="alternate" hreflang="en" href="https://alastafew.github.io/">
+<link rel="alternate" hreflang="ru" href="https://alastafew.github.io/?lang=ru">
+<link rel="alternate" hreflang="x-default" href="https://alastafew.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Alex Astafew | Application Engineer">
+<meta property="og:description" content="Application engineering and control systems specialist with 10+ years integrating networked devices, validating vendor APIs and supporting teams that deploy and operate them.">
+<meta property="og:url" content="https://alastafew.github.io/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+[{"@context":"https://schema.org","@type":"Person","name":"Alex Astafew","jobTitle":"Application Engineer","email":"mailto:alexastafew@gmail.com","url":"https://alastafew.github.io/","description":"Application engineering and control systems specialist with 10+ years of experience integrating networked devices from multiple manufacturers and supporting the teams that deploy and operate them.","knowsAbout":["Device integration","REST APIs","WebSocket","TCP/IP","VISCA","PJLink","JavaScript","SIMPL / SIMPL+","SwiftUI","Crestron","Extron","AV-over-IP","Dante"],"knowsLanguage":["English","Russian"],"address":{"@type":"PostalAddress","addressLocality":"Bangkok, Thailand"},"telephone":"+66971652485","sameAs":["https://t.me/alexastafew","https://alastafew.github.io"]}]
+</script>
+<script>
+  const storedTheme = localStorage.getItem('theme');
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  if (storedTheme === 'dark' || (!storedTheme && prefersDark)) {
+    document.documentElement.classList.add('dark');
+  } else {
+    document.documentElement.classList.remove('dark');
   }
-}
-
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;color-scheme:light dark}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Helvetica,Arial,sans-serif;transition:background-color .2s,color .2s}
-a{color:inherit;text-decoration:none}
-a:hover{color:var(--accent)}
-.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
-
-header{background:var(--bg);color:var(--ink);padding:18px 0}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:24px}
-.brand{font-weight:750;letter-spacing:.02em;background:var(--brand-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-.navlinks{display:flex;gap:24px;color:var(--ink);font-size:14px}
-.navlinks a:hover{color:var(--accent)}
-
-.hero{background:var(--bg);color:var(--ink);padding:82px 0 76px}
-.hero-grid{display:grid;grid-template-columns:1.55fr .8fr;gap:48px;align-items:center}
-.eyebrow{color:var(--accent);text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:750}
-.hero h1{font-size:clamp(42px,6vw,68px);line-height:1.04;letter-spacing:-.045em;margin:14px 0 18px}
-.role{font-size:clamp(19px,2.4vw,25px);color:var(--role);margin:0 0 18px}
-.intro{max-width:690px;color:var(--muted);font-size:17px}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border-radius:7px;font-weight:700;font-size:14px;transition:.2s}
-.primary{background:var(--accent);color:#ffffff}
-.primary:hover{background:var(--accent-hover);color:#ffffff}
-.secondary{border:1.5px solid var(--border-btn);color:var(--ink)}
-.secondary:hover{border-color:var(--accent);color:var(--ink)}
-
-.hero-card{border:1px solid var(--line);background:var(--surface);border-radius:28px;padding:25px}
-.hero-card .stat{padding:13px 0;border-bottom:1px solid var(--line)}
-.hero-card .stat:last-child{border:0}
-.stat strong{display:block;font-size:25px;line-height:1.25;color:var(--ink-strong)}
-.stat span{font-size:13px;color:var(--muted)}
-
-main{padding:34px 0 72px}
-.section{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:34px 38px;margin-bottom:20px;box-shadow:var(--shadow)}
-.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin-bottom:20px}
-.section h2{font-size:22px;letter-spacing:-.025em;margin:0}
-.kicker{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);font-weight:750}
-.lead{font-size:17px;color:var(--lead);margin:0}
-.lead h3{font-size:19px;margin:0 0 8px;color:var(--ink)}
-.lead p{margin:0;color:var(--muted);font-size:16px}
-
-.pills{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
-.pill{background:var(--surface-tint);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px;color:var(--pill-ink)}
-
-.timeline{display:grid;gap:0}
-.job{display:grid;grid-template-columns:220px 1fr;gap:28px;padding:25px 0;border-top:1px solid var(--line)}
-.job:first-child{border-top:0;padding-top:4px}
-.job-title{font-weight:750;font-size:16px;line-height:1.4}
-.job-sub{font-size:13px;color:var(--muted);margin-top:7px}
-.job ul{margin:0;padding-left:19px;color:var(--list)}
-.job li{padding:0 0 8px 4px}
-.job li:last-child{padding-bottom:0}
-
-.skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 34px}
-.skill h3{font-size:14px;margin:0 0 8px}
-.skill p{margin:0;color:var(--muted);font-size:14px}
-.certs{color:var(--muted);font-size:14px;margin:0}
-
-.contact{background:var(--surface-tint);border:1px solid var(--line);border-radius:12px;padding:32px 38px;display:flex;justify-content:space-between;align-items:center;gap:24px}
-.contact h2{margin:0 0 5px;font-size:22px}
-.contact p{margin:0;color:var(--muted)}
-.contact .btn{background:var(--accent);color:#fff;white-space:nowrap}
-.contact .btn:hover{background:var(--accent-hover);color:#fff}
-
-footer{padding:30px 0 36px;color:var(--muted);font-size:12px;text-align:center;background:var(--surface-tint);border-top:1px solid var(--line)}
-
-@media(max-width:760px){
-  .hero{padding:58px 0}
-  .hero-grid{grid-template-columns:1fr;gap:28px}
-  .hero-card{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-  .hero-card .stat{border:0;padding:0}
-  .hero-card .stat strong{font-size:21px;color:var(--ink)}
-  .navlinks{gap:13px}
-  .navlinks a:nth-child(2){display:none}
-  .section{padding:27px 23px}
-  .job{grid-template-columns:1fr;gap:12px}
-  .skills-grid{grid-template-columns:1fr}
-  .contact{align-items:flex-start;flex-direction:column}
-}
-
-@media(max-width:440px){
-  .wrap{width:min(var(--max),calc(100% - 28px))}
-  .navlinks{font-size:12px;gap:10px}
-  .hero h1{font-size:43px}
-  .hero-card{padding:18px 14px}
-  .hero-card .stat strong{font-size:18px}
-  .hero-card .stat span{font-size:11px;color:var(--muted)}
-  .section{padding:24px 18px}
-}
+</script>
+<style>
+*,:before,:after,::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:#3b82f680;--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }*,:before,:after{box-sizing:border-box;border:0 solid #e5e7eb}:before,:after{--tw-content:""}html,:host{-webkit-text-size-adjust:100%;tab-size:4;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent;font-family:Inter Tight Variable,Inter Tight Fallback,Helvetica Neue,ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;line-height:1.5}body{line-height:inherit;margin:0}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-feature-settings:normal;font-variation-settings:normal;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-feature-settings:inherit;font-variation-settings:inherit;font-family:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:#0000;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dl,dd,h1,h2,h3,h4,h5,h6,hr,figure,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}ol,ul,menu{margin:0;padding:0;list-style:none}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder{opacity:1;color:#9ca3af}textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}button,[role=button]{cursor:pointer}:disabled{cursor:default}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}html{color-scheme:light;scroll-padding-top:84px}html.dark{color-scheme:dark}body{background:var(--bg);color:var(--ink);font-size:1.0625rem;line-height:1.55;transition:background-color .3s,color .3s}h1,h2,h3{text-wrap:balance;word-spacing:.08em;font-weight:600}:focus-visible{outline:2px solid var(--ink);outline-offset:3px}::selection{background:var(--red);color:#fff}.wrap{width:min(100% - 2 * var(--gutter), 1200px);margin-inline:auto}@media (width>=900px){.grid-12{-moz-column-gap:var(--gap);column-gap:var(--gap);grid-template-columns:repeat(12,minmax(0,1fr));display:grid}.grid-9{-moz-column-gap:var(--gap);column-gap:var(--gap);grid-template-columns:repeat(9,minmax(0,1fr));display:grid}}.display{word-spacing:.08em;letter-spacing:-.05em;font-weight:600;line-height:.9}:lang(ru) .display{letter-spacing:-.04em}.link{text-decoration:underline;text-decoration-color:var(--faint);text-underline-offset:5px;text-decoration-thickness:1px;transition:text-decoration-color .15s}.link:hover{text-decoration-color:currentColor;text-decoration-thickness:2px}.action{background:var(--red);color:#fff;white-space:nowrap;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:0 16px;font-weight:600;transition:background-color .15s,color .15s;display:flex}.action:hover{background:var(--ink);color:var(--bg)}.dashes>li{text-wrap:pretty;max-width:68ch;padding-left:1.35em;line-height:1.5;position:relative}.dashes>li+li{margin-top:.62em}.dashes>li:before{content:"–";color:var(--mark,var(--faint));position:absolute;left:0}.sr-only{clip:rect(0, 0, 0, 0);white-space:nowrap;border-width:0;width:1px;height:1px;margin:-1px;padding:0;position:absolute;overflow:hidden}.visible{visibility:visible}.static{position:static}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.right-0{right:0}.top-0{top:0}.top-full{top:100%}.z-20{z-index:20}.z-40{z-index:40}.col-span-3{grid-column:span 3/span 3}.col-span-6{grid-column:span 6/span 6}.mb-3{margin-bottom:.75rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-2\.5{margin-top:.625rem}.mt-3{margin-top:.75rem}.mt-6{margin-top:1.5rem}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.min-h-screen{min-height:100vh}.min-w-full{min-width:100%}.max-w-\[62ch\]{max-width:62ch}.max-w-\[66ch\]{max-width:66ch}.max-w-\[68ch\]{max-width:68ch}.flex-1{flex:1}.grow{flex-grow:1}.rotate-180{--tw-rotate:180deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.gap-1\.5{gap:.375rem}.self-start{align-self:flex-start}.whitespace-nowrap{white-space:nowrap}.text-wrap{text-wrap:wrap}.border{border-width:1px}.border-t-0{border-top-width:0}.border-ink{border-color:var(--ink)}.bg-bg{background-color:var(--bg)}.bg-ink{background-color:var(--ink)}.px-4{padding-left:1rem;padding-right:1rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.pb-12{padding-bottom:3rem}.font-sans{font-family:Inter Tight Variable,Inter Tight Fallback,Helvetica Neue,ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji}.text-\[0\.9375rem\]{font-size:.9375rem}.text-\[1\.125rem\]{font-size:1.125rem}.font-medium{font-weight:500}.font-semibold{font-weight:600}.leading-\[1\.3\]{line-height:1.3}.leading-\[1\.5\]{line-height:1.5}.text-bg{color:var(--bg)}.text-muted{color:var(--muted)}.underline{text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.outline{outline-style:solid}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-duration:.15s;transition-timing-function:cubic-bezier(.4,0,.2,1)}.transition-transform{transition-property:transform;transition-duration:.15s;transition-timing-function:cubic-bezier(.4,0,.2,1)}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.\[overflow-wrap\:anywhere\]{overflow-wrap:anywhere}
+@font-face{font-family:Inter Tight Fallback;src:local(Arial),local(Liberation Sans);size-adjust:96%;ascent-override:101%;descent-override:25%;line-gap-override:0%}
+:root{--bg:#fff;--ink:#000;--muted:#5c5c5c;--faint:#767676;--line:#cfcfcf;--red:#e3000f;--job-1:#e3000f;--job-2:#000;--job-3:#8f8f8f;--job-1-text:#d1000e;--gutter:32px;--gap:24px}
+.dark{--bg:#000;--ink:#fff;--muted:#b0b0b0;--faint:#8c8c8c;--line:#444;--job-1:#ff3b3f;--job-2:#fff;--job-3:#8a8a8a;--job-1-text:#ff5a5d}
+@media (width<=640px){:root{--gutter:18px;--gap:16px}}
+.hover\:bg-ink:hover{background-color:var(--ink)}.hover\:text-bg:hover{color:var(--bg)}.focus\:not-sr-only:focus{clip:auto;white-space:normal;width:auto;height:auto;margin:0;padding:0;position:static;overflow:visible}.focus\:absolute:focus{position:absolute}.focus\:left-4:focus{left:1rem}.focus\:top-4:focus{top:1rem}.focus\:z-\[60\]:focus{z-index:60}.focus\:bg-red:focus{background-color:var(--red)}.focus\:px-4:focus{padding-left:1rem;padding-right:1rem}.focus\:py-2:focus{padding-top:.5rem;padding-bottom:.5rem}.focus\:font-semibold:focus{font-weight:600}.focus\:text-white:focus{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.dark\:bg-ink:is(.dark *){background-color:var(--ink)}.dark\:bg-transparent:is(.dark *){background-color:#0000}.dark\:text-bg:is(.dark *){color:var(--bg)}.dark\:text-muted:is(.dark *){color:var(--muted)}@media print{.print\:block{display:block}.print\:hidden{display:none}}
+@font-face{font-family:Inter Tight Variable;font-style:normal;font-display:swap;font-weight:100 900;src:url(/_astro/inter-tight-cyrillic-ext-wght-normal.okcGN4Nq.woff2)format("woff2-variations");unicode-range:U+460-52F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:Inter Tight Variable;font-style:normal;font-display:swap;font-weight:100 900;src:url(/_astro/inter-tight-cyrillic-wght-normal.BS41q_Tv.woff2)format("woff2-variations");unicode-range:U+301,U+400-45F,U+490-491,U+4B0-4B1,U+2116}
+@font-face{font-family:Inter Tight Variable;font-style:normal;font-display:swap;font-weight:100 900;src:url(/_astro/inter-tight-greek-ext-wght-normal.DQgQPNk4.woff2)format("woff2-variations");unicode-range:U+1F??}
+@font-face{font-family:Inter Tight Variable;font-style:normal;font-display:swap;font-weight:100 900;src:url(/_astro/inter-tight-greek-wght-normal.sS1B39LI.woff2)format("woff2-variations");unicode-range:U+370-377,U+37A-37F,U+384-38A,U+38C,U+38E-3A1,U+3A3-3FF}
+@font-face{font-family:Inter Tight Variable;font-style:normal;font-display:swap;font-weight:100 900;src:url(/_astro/inter-tight-vietnamese-wght-normal.TKKdAiBA.woff2)format("woff2-variations");unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:Inter Tight Variable;font-style:normal;font-display:swap;font-weight:100 900;src:url(/_astro/inter-tight-latin-ext-wght-normal.B4u9PlvR.woff2)format("woff2-variations");unicode-range:U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+304,U+308,U+329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Inter Tight Variable;font-style:normal;font-display:swap;font-weight:100 900;src:url(/_astro/inter-tight-latin-wght-normal.DX-nOvPD.woff2)format("woff2-variations");unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+.strip[data-astro-cid-yny5cg7g]{border-bottom:2px solid var(--ink);flex-wrap:wrap;align-items:center;gap:22px;padding-block:12px;font-size:.9375rem;line-height:1.4;display:flex}
+nav[data-astro-cid-yny5cg7g]{white-space:nowrap;gap:22px;margin-left:auto;display:flex}
+.nav-link[data-astro-cid-yny5cg7g]{text-underline-offset:6px;padding-block:6px}
+.nav-link[data-astro-cid-yny5cg7g]:hover{text-decoration:underline}
+.nav-link[data-astro-cid-yny5cg7g][aria-current]{text-decoration:underline 2px}
+.theme[data-astro-cid-yny5cg7g]{border:1px solid var(--ink);display:flex}
+.theme[data-astro-cid-yny5cg7g] span[data-astro-cid-yny5cg7g]{align-items:center;padding:7px 9px;transition:background-color .3s,color .3s;display:flex}
+.theme[data-astro-cid-yny5cg7g]:hover span[data-astro-cid-yny5cg7g]{color:var(--red)}
+@media (width<=480px){.strip[data-astro-cid-yny5cg7g],nav[data-astro-cid-yny5cg7g]{gap:4px 13px}.strip[data-astro-cid-yny5cg7g]{font-size:.875rem}.theme[data-astro-cid-yny5cg7g] span[data-astro-cid-yny5cg7g]{padding-inline:7px}}
+.hero[data-astro-cid-3dyacs3t]{padding-top:28px}
+.name[data-astro-cid-3dyacs3t]{width:min-content;margin-left:-.025em;font-size:clamp(4rem,19.5vw,9.5rem);line-height:.86}
+:lang(ru) .name[data-astro-cid-3dyacs3t]{letter-spacing:-.03em}
+:lang(ru) .name[data-astro-cid-3dyacs3t]+.title[data-astro-cid-3dyacs3t]{margin-top:1.1em}
+.title[data-astro-cid-3dyacs3t]{letter-spacing:-.02em;margin-top:.7em;font-size:clamp(1.3rem,2.9vw,2rem);font-weight:500;line-height:1.15}
+.photo[data-astro-cid-3dyacs3t]{-o-object-fit:cover;object-fit:cover;width:100%;height:100%}
+.facts[data-astro-cid-3dyacs3t]{font-size:1rem;line-height:1.35}
+.facts[data-astro-cid-3dyacs3t] div[data-astro-cid-3dyacs3t]+div[data-astro-cid-3dyacs3t]{margin-top:10px}
+.facts[data-astro-cid-3dyacs3t] dt[data-astro-cid-3dyacs3t]{color:var(--muted)}
+.facts[data-astro-cid-3dyacs3t] dd[data-astro-cid-3dyacs3t]{font-weight:600}
+.open[data-astro-cid-3dyacs3t]{color:var(--job-1-text);margin-bottom:10px;font-size:1rem;font-weight:600;line-height:1.3}
+.more[data-astro-cid-3dyacs3t]{border-left:1px solid #fff6;justify-content:center;min-width:48px;padding:0}
+.more[data-astro-cid-3dyacs3t][aria-expanded=true]{background:var(--ink);color:var(--bg)}
+@media (width<=1199px){.menu[data-astro-cid-3dyacs3t] a[data-astro-cid-3dyacs3t]{padding-inline:11px;font-size:.9375rem}}
+.summary[data-astro-cid-3dyacs3t]{text-wrap:pretty;max-width:62ch;font-size:1.125rem;line-height:1.55}
+.contacts[data-astro-cid-3dyacs3t]{font-size:1rem;display:grid}
+.contacts[data-astro-cid-3dyacs3t] a[data-astro-cid-3dyacs3t]{white-space:nowrap;padding-block:6px;line-height:1.4;display:flex}
+.contact-label[data-astro-cid-3dyacs3t]{color:var(--muted);flex:0 0 5.4em}
+@media (width<=899px){.hero[data-astro-cid-3dyacs3t]{-moz-column-gap:var(--gap);column-gap:var(--gap);grid-template-columns:minmax(0,38%) minmax(0,1fr);display:grid}.name[data-astro-cid-3dyacs3t],.title[data-astro-cid-3dyacs3t],.summary[data-astro-cid-3dyacs3t],.contacts[data-astro-cid-3dyacs3t]{grid-column:1/-1}.photo[data-astro-cid-3dyacs3t]{grid-row:3/5;height:calc(100% - 22px);margin-top:22px}.facts[data-astro-cid-3dyacs3t]{margin:22px 0 16px}.cta[data-astro-cid-3dyacs3t]{align-self:end}.summary[data-astro-cid-3dyacs3t]{margin-top:22px}.contacts[data-astro-cid-3dyacs3t]{margin-top:16px}}
+@media (width<=430px){.cta[data-astro-cid-3dyacs3t] .icon[data-astro-cid-3dyacs3t]{display:none}.cta[data-astro-cid-3dyacs3t] .action[data-astro-cid-3dyacs3t]{padding-inline:12px}.cta[data-astro-cid-3dyacs3t] .more[data-astro-cid-3dyacs3t]{min-width:40px;padding:0}}
+@media (width>=900px){.hero[data-astro-cid-3dyacs3t]{grid-template-rows:auto auto auto 1fr;padding:30px 0 32px}.name[data-astro-cid-3dyacs3t]{grid-area:1/1/2/10}.title[data-astro-cid-3dyacs3t]{grid-area:2/1/3/10;align-self:end}.photo[data-astro-cid-3dyacs3t]{aspect-ratio:10/11;grid-area:1/10/3/13}.facts[data-astro-cid-3dyacs3t]{grid-area:3/1/5/4;margin-top:36px}.summary[data-astro-cid-3dyacs3t]{grid-area:3/4/5/10;margin-top:32px}.cta[data-astro-cid-3dyacs3t]{grid-area:3/10/4/13;margin-top:34px}.contacts[data-astro-cid-3dyacs3t]{grid-area:4/10/5/13;align-content:start;margin-top:14px}}
+@media (width>=900px) and (width<=1199px){.name[data-astro-cid-3dyacs3t]{font-size:12.6vw}.contacts[data-astro-cid-3dyacs3t] a[data-astro-cid-3dyacs3t]{padding-block:4px;display:block}.contact-label[data-astro-cid-3dyacs3t]{font-size:.875rem;line-height:1.2;display:block}.cta[data-astro-cid-3dyacs3t] .icon[data-astro-cid-3dyacs3t]{display:none}.more[data-astro-cid-3dyacs3t]{min-width:40px}.menu[data-astro-cid-3dyacs3t] a[data-astro-cid-3dyacs3t]{min-height:62px}}
+.figure[data-astro-cid-6eysc25k]{border-top:1px solid var(--line);padding:14px 0 36px}
+.head[data-astro-cid-6eysc25k]{margin-bottom:18px;font-size:1rem;line-height:1.4}
+.muted[data-astro-cid-6eysc25k]{color:var(--muted);display:block}
+h3[data-astro-cid-6eysc25k]{word-spacing:normal;font-size:1.1875rem;line-height:1.25}
+figcaption[data-astro-cid-6eysc25k]{max-width:72ch;color:var(--muted);text-wrap:pretty;margin-top:16px;font-size:.9375rem;line-height:1.5}
+@media (width>=900px){.figure[data-astro-cid-6eysc25k]{grid-template-rows:auto 1fr;padding:16px 0 44px}.head[data-astro-cid-6eysc25k]{grid-area:1/1/2/4;margin-bottom:10px}.chart[data-astro-cid-6eysc25k]{grid-area:1/4/3/13;margin-top:2px}figcaption[data-astro-cid-6eysc25k]{grid-area:2/1/3/4;margin-top:0}}
+.now[data-astro-cid-smhgwjhw]{background:var(--job-1);width:2px;position:absolute;top:-4px;bottom:20px;right:0}
+.now-label[data-astro-cid-smhgwjhw]{align-items:center;gap:7px;height:30px;font-size:.875rem;font-weight:600;display:flex;position:absolute;top:0;right:10px}
+.now-label[data-astro-cid-smhgwjhw]:before{content:"";background:var(--job-1);width:8px;height:8px}
+@media (width<=340px){.now-label[data-astro-cid-smhgwjhw]{display:none}}
+.numbers[data-astro-cid-iml7qiih]{gap:16px var(--gap);grid-template-columns:repeat(2,minmax(0,1fr));margin:28px 0 44px;display:grid}
+.number[data-astro-cid-iml7qiih]{border-top:2px solid var(--ink);-moz-column-break-inside:avoid;break-inside:avoid;padding:14px 0}
+.number[data-astro-cid-iml7qiih]:nth-child(2){border-color:var(--red);background:var(--red);color:#fff;padding-inline:14px}
+.value[data-astro-cid-iml7qiih]{letter-spacing:-.055em;word-spacing:.08em;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:clamp(2.15rem,9.6vw,3.85rem);font-weight:600;line-height:.95}
+.value[data-astro-cid-iml7qiih] small[data-astro-cid-iml7qiih]{letter-spacing:-.01em;font-size:1.0625rem}
+.label[data-astro-cid-iml7qiih]{text-wrap:balance;margin-top:10px;font-size:1rem;line-height:1.3}
+@media (width<=430px){.value[data-astro-cid-iml7qiih]{font-size:clamp(1.95rem,9.2vw,2.5rem)}.value[data-astro-cid-iml7qiih] small[data-astro-cid-iml7qiih],.label[data-astro-cid-iml7qiih]{font-size:.9375rem}}
+@media (width>=900px){.numbers[data-astro-cid-iml7qiih]{grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 64px}.number[data-astro-cid-iml7qiih]{padding-block:16px 18px}.number[data-astro-cid-iml7qiih]:nth-child(2){padding-inline:16px}.value[data-astro-cid-iml7qiih]{font-size:clamp(2.35rem,4.35vw,3.85rem)}}
+.job[data-astro-cid-t7edkloa]{border-top:6px solid var(--mark);padding-top:14px}
+.job[data-astro-cid-t7edkloa]+.job[data-astro-cid-t7edkloa]{margin-top:56px}
+header[data-astro-cid-t7edkloa]{margin-bottom:14px}
+h3[data-astro-cid-t7edkloa]{letter-spacing:-.03em;font-size:1.5rem;line-height:1.1}
+.role[data-astro-cid-t7edkloa]{margin:6px 0 4px;font-weight:500;line-height:1.3}
+.when[data-astro-cid-t7edkloa]{color:var(--muted);font-variant-numeric:tabular-nums;font-size:.9375rem;line-height:1.45}
+.when[data-astro-cid-t7edkloa] b[data-astro-cid-t7edkloa]{color:var(--ink);font-weight:500}
+.running[data-astro-cid-t7edkloa] b[data-astro-cid-t7edkloa]:before{content:"";vertical-align:.06em;background:var(--mark);width:8px;height:8px;margin-right:7px;display:inline-block}
+.did[data-astro-cid-t7edkloa] b[data-astro-cid-t7edkloa]{font-weight:600}
+@media (width>=900px){.job[data-astro-cid-t7edkloa]{align-items:baseline}header[data-astro-cid-t7edkloa]{grid-column:1/4;margin-bottom:0}.did[data-astro-cid-t7edkloa]{grid-column:4/10}}
+@media print{header[data-astro-cid-t7edkloa]{-moz-column-break-inside:avoid;break-inside:avoid;-moz-column-break-after:avoid;break-after:avoid}}
+.project[data-astro-cid-uohlcdsh]{border-top:6px solid var(--ink);padding-top:14px}
+.project[data-astro-cid-uohlcdsh]+.project[data-astro-cid-uohlcdsh]{margin-top:48px}
+header[data-astro-cid-uohlcdsh]{margin-bottom:14px}
+h3[data-astro-cid-uohlcdsh]{letter-spacing:-.03em;font-size:1.5rem;line-height:1.1}
+.thumb-wrap[data-astro-cid-uohlcdsh]{margin-top:14px}
+.thumb-wrap[data-astro-cid-uohlcdsh] img{border:1px solid var(--line);width:100%;height:auto}
+.logo[data-astro-cid-uohlcdsh]{width:160px;margin-top:20px}
+.about[data-astro-cid-uohlcdsh]{line-height:1.5}
+@media (width>=900px){.project[data-astro-cid-uohlcdsh]{align-items:start}header[data-astro-cid-uohlcdsh]{grid-column:1/4;margin-bottom:0}.about[data-astro-cid-uohlcdsh]{grid-column:4/10}}
+.rows[data-astro-cid-2a6kfims]{border-top:6px solid var(--ink)}
+.rows[data-astro-cid-2a6kfims]>div[data-astro-cid-2a6kfims]{padding:11px 0;line-height:1.4}
+.rows[data-astro-cid-2a6kfims]>div[data-astro-cid-2a6kfims]+div[data-astro-cid-2a6kfims]{border-top:1px solid var(--line)}
+dt[data-astro-cid-2a6kfims]{font-weight:600}
+@media (width>=900px){dt[data-astro-cid-2a6kfims]{grid-column:1/4}dd[data-astro-cid-2a6kfims]{grid-column:4/10}}
+.degrees[data-astro-cid-fol4gmhx]{border-top:6px solid var(--ink)}
+.degree[data-astro-cid-fol4gmhx],.languages[data-astro-cid-fol4gmhx]{padding:11px 0;line-height:1.4}
+.degree[data-astro-cid-fol4gmhx]+.degree[data-astro-cid-fol4gmhx],.languages[data-astro-cid-fol4gmhx]{border-top:1px solid var(--line)}
+h3[data-astro-cid-fol4gmhx]{word-spacing:normal}
+.where[data-astro-cid-fol4gmhx]{color:var(--muted)}
+.where[data-astro-cid-fol4gmhx] p[data-astro-cid-fol4gmhx]:first-child{text-wrap:balance}
+.years[data-astro-cid-fol4gmhx]{font-variant-numeric:tabular-nums}
+li[data-astro-cid-fol4gmhx]{grid-template-columns:7em auto;align-items:center;display:grid}
+@media (width>=900px){.degree[data-astro-cid-fol4gmhx] h3[data-astro-cid-fol4gmhx],.languages[data-astro-cid-fol4gmhx] h3[data-astro-cid-fol4gmhx]{grid-column:1/4}.where[data-astro-cid-fol4gmhx]{justify-content:space-between;gap:var(--gap);grid-column:4/10;display:flex}.years[data-astro-cid-fol4gmhx]{white-space:nowrap}ul[data-astro-cid-fol4gmhx]{grid-column:4/10}}
+.export[data-astro-cid-xt7fgf62]{background:var(--ink);color:var(--bg);flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px 32px;margin-top:clamp(56px,7vw,104px);padding:26px 28px 30px;display:flex}
+.export[data-astro-cid-xt7fgf62] [data-astro-cid-xt7fgf62]:focus-visible{outline-color:var(--bg)}
+.export[data-astro-cid-xt7fgf62] [data-astro-cid-xt7fgf62]::selection{color:#fff}
+.main[data-astro-cid-xt7fgf62]{font-size:clamp(2.2rem,6vw,5rem);line-height:.95}
+.main[data-astro-cid-xt7fgf62]:hover{text-underline-offset:10px;text-decoration:underline 4px}
+@media print{.export[data-astro-cid-xt7fgf62]{display:none}}
+@media (width<=640px){.export[data-astro-cid-xt7fgf62]{padding:22px 18px 24px}}
+.section[data-astro-cid-s72fpojj]{margin-top:clamp(56px,7vw,104px)}
+.title[data-astro-cid-s72fpojj]{letter-spacing:-.035em;margin-bottom:18px;font-size:clamp(1.75rem,2.5vw,2.125rem);line-height:1.05}
+:lang(ru) .title[data-astro-cid-s72fpojj]{letter-spacing:-.025em}
+@media (width>=900px){.title[data-astro-cid-s72fpojj]{grid-column:1/4;align-self:start;margin-bottom:0;position:sticky;top:84px}.body[data-astro-cid-s72fpojj]{grid-column:4/13}}
 </style>
 </head>
-<body>
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="#top">About Me</a>
-    <nav class="navlinks" aria-label="Main navigation">
-      <a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+<body class="flex min-h-screen flex-col font-sans antialiased">
+<a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:bg-red focus:text-white focus:font-semibold" data-i18n="skip">Skip to main content</a>
+
+<header class="sticky top-0 z-40 bg-bg print:hidden" data-astro-cid-yny5cg7g>
+  <div class="strip wrap" data-astro-cid-yny5cg7g>
+    <a href="https://alastafew.github.io" class="nav-link font-semibold" aria-label="Alex Astafew" data-astro-cid-yny5cg7g>alastafew.github.io</a>
+    <nav aria-label="Site" data-astro-cid-yny5cg7g>
+      <a href="#" class="nav-link" aria-current="page" data-i18n="nav.cv" data-astro-cid-yny5cg7g>CV</a>
+      <a href="#projects" class="nav-link" data-i18n="nav.projects" data-astro-cid-yny5cg7g>Projects</a>
+      <a href="https://alastafew.github.io" class="nav-link" aria-label="GitHub" data-astro-cid-yny5cg7g>GitHub</a>
     </nav>
+    <button type="button" id="langToggle" class="theme" title="Switch language" aria-label="Switch language" aria-pressed="false" data-astro-cid-yny5cg7g style="gap:0;padding:0 6px;font-weight:600">RU</button>
+    <button type="button" class="theme" data-theme-toggle title="Toggle theme" aria-label="Toggle theme" aria-pressed="false" data-astro-cid-yny5cg7g>
+      <span class="bg-ink text-bg dark:bg-transparent dark:text-muted" data-astro-cid-yny5cg7g>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="4.4" fill="currentColor" stroke="none"></circle><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"></path></svg>
+      </span>
+      <span class="text-muted dark:bg-ink dark:text-bg" data-astro-cid-yny5cg7g>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.6 14.5A8.6 8.6 0 0 1 9.5 3.4a8.6 8.6 0 1 0 11.1 11.1Z"></path></svg>
+      </span>
+    </button>
   </div>
 </header>
-<section class="hero" id="top">
-  <div class="wrap hero-grid">
-    <div>
-      <div class="eyebrow">Device Integration · Product &amp; Partner Support · Networked AV/UC</div>
-      <h1>Alex Astafyev</h1>
-      <p class="role">Application Engineer</p>
-      <p class="intro">Application engineering and control systems specialist with 10+ years of experience integrating networked devices from multiple manufacturers and supporting the teams that deploy and operate them. I troubleshoot across hardware, networks and software, validate vendor APIs and turn technical findings into actionable guidance for clients and integration partners.</p>
-      <div class="actions">
-        <a class="btn secondary" href="mailto:alexastafew@gmail.com">Get in touch</a>
-        <a class="btn secondary" href="https://alastafew.github.io" target="_blank" rel="noopener">Portfolio</a>
+
+<main id="main-content" class="wrap grow">
+  <header class="hero grid-12" data-astro-cid-3dyacs3t>
+    <h1 class="name display rise" data-astro-cid-3dyacs3t data-i18n="name">Alex Astafew</h1>
+    <p class="title" data-astro-cid-3dyacs3t data-i18n="title">Application Engineer</p>
+    <div class="cta" data-astro-cid-3dyacs3t>
+      <div class="relative flex print:hidden" data-download-scope data-astro-cid-3dyacs3t>
+        <a href="https://drive.google.com/uc?export=download&id=1O7asUbMcgdF6aopGtaZ0u_JZea3fJh34" target="_blank" rel="noreferrer" class="action flex-1" data-astro-cid-3dyacs3t>
+          <span data-i18n="cta.pdf">Download PDF</span>
+          <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"></path></svg>
+        </a>
       </div>
     </div>
-    <aside class="hero-card" aria-label="Career highlights">
-      <div class="stat"><strong>10+ years</strong><span>Networked device integration &amp; support</span></div>
-      <div class="stat"><strong>40+ rooms</strong><span>Standardized control ecosystem</span></div>
-      <div class="stat"><strong>25+ configurations</strong><span>Device command library</span></div>
-    </aside>
-  </div>
-</section>
-<main class="wrap">
-  <section class="section" id="about">
-    <div class="section-head"><h2>About</h2><span class="kicker">Profile</span></div>
-    <p class="lead">Application engineering and control systems specialist with 10+ years of experience integrating networked devices from multiple manufacturers and supporting the teams that deploy and operate them. Troubleshoots problems across hardware, networks and software, validates vendor APIs and turns technical findings into actionable guidance for clients and integration partners. Brings a background in enterprise AV/UC and device control to application engineering roles in connected products, networked systems and technical partner support.</p>
-    <div class="pills">
-      <span class="pill">Application engineering</span><span class="pill">Device integration</span><span class="pill">Networked systems</span>
+    <h2 class="sr-only" data-astro-cid-3dyacs3t data-i18n="summary.h">Professional Profile</h2>
+    <p class="summary" data-astro-cid-3dyacs3t data-i18n="summary">Application engineering and control systems specialist with 10+ years of experience integrating networked devices from multiple manufacturers and supporting the teams that deploy and operate them. Troubleshoots problems across hardware, networks and software, validates vendor APIs and turns technical findings into actionable guidance for clients and integration partners. Brings a background in enterprise AV/UC and device control to application engineering roles in connected products, networked systems and technical partner support.</p>
+
+    <nav class="contacts" aria-label="Contacts" data-astro-cid-3dyacs3t>
+      <a href="mailto:alexastafew@gmail.com" data-astro-cid-3dyacs3t>
+        <span class="contact-label" data-astro-cid-3dyacs3t data-i18n="c.email">Email</span>
+        <span class="link" data-astro-cid-3dyacs3t>alexastafew@gmail.com</span>
+      </a>
+      <a href="https://wa.me/66971652485" target="_blank" rel="noreferrer" data-astro-cid-3dyacs3t>
+        <span class="contact-label" data-astro-cid-3dyacs3t>WhatsApp</span>
+        <span class="link" data-astro-cid-3dyacs3t>+66 (97) 165 2485</span>
+      </a>
+      <a href="https://t.me/alexastafew" target="_blank" rel="noreferrer" data-astro-cid-3dyacs3t>
+        <span class="contact-label" data-astro-cid-3dyacs3t>Telegram</span>
+        <span class="link" data-astro-cid-3dyacs3t>@alexastafew</span>
+      </a>
+      <a href="https://alastafew.github.io" target="_blank" rel="noreferrer" data-astro-cid-3dyacs3t>
+        <span class="contact-label" data-astro-cid-3dyacs3t>GitHub</span>
+        <span class="link" data-astro-cid-3dyacs3t>alastafew.github.io</span>
+      </a>
+    </nav>
+  </header>
+
+  <section class="section grid-12" aria-label="Key skills" data-astro-cid-s72fpojj>
+    <h2 class="title" data-astro-cid-s72fpojj data-i18n="skills.title">Key skills</h2>
+    <div class="body" data-astro-cid-s72fpojj>
+      <dl class="rows" data-astro-cid-2a6kfims>
+        <div class="grid-9" data-astro-cid-2a6kfims>
+          <dt data-astro-cid-2a6kfims data-i18n="skills.1.t">Application engineering</dt>
+          <dd data-astro-cid-2a6kfims data-i18n="skills.1.d">Partner and client support, technical troubleshooting, remote diagnostics, manufacturer API validation, training and handover documentation.</dd>
+        </div>
+        <div class="grid-9" data-astro-cid-2a6kfims>
+          <dt data-astro-cid-2a6kfims data-i18n="skills.2.t">Device integration</dt>
+          <dd data-astro-cid-2a6kfims data-i18n="skills.2.d">REST APIs, WebSocket, TCP/IP, serial communications, VISCA and PJLink; JavaScript, SIMPL/SIMPL+ and SwiftUI.</dd>
+        </div>
+        <div class="grid-9" data-astro-cid-2a6kfims>
+          <dt data-astro-cid-2a6kfims data-i18n="skills.3.t">Networked systems</dt>
+          <dd data-astro-cid-2a6kfims data-i18n="skills.3.d">AV-over-IP, switch configuration, multicast, QoS, Dante routing and clocking, LAN/WLAN; enterprise AV/UC environments.</dd>
+        </div>
+      </dl>
     </div>
   </section>
 
-  <section class="section" id="featured">
-    <div class="section-head"><h2>Featured project</h2><span class="kicker">Build · Integrate · Maintain</span></div>
-    <div class="lead">
-      <div>
-        <h3>AVCommander — Independent iPhone and iPad app</h3>
-        <p>Designed and built a SwiftUI application that generates control screens from device configurations. Buttons, toggles and sliders send commands to networked hardware, allowing different devices to be controlled through one interface. Implemented communication using VISCA, PJLink and REST. Maintains 25+ device command configurations with JSON import and export, and tested the app on 50+ device models from 30+ manufacturers.</p>
+  <section class="section grid-12" aria-label="Professional Experience" data-astro-cid-s72fpojj>
+    <h2 class="title" data-astro-cid-s72fpojj data-i18n="exp.title">Professional Experience</h2>
+    <div class="body" data-astro-cid-s72fpojj>
+      <article class="job grid-9" style="--mark:var(--job-1)" data-astro-cid-t7edkloa>
+        <header data-astro-cid-t7edkloa>
+          <h3 data-astro-cid-t7edkloa>Auvix</h3>
+          <p class="role" data-astro-cid-t7edkloa data-i18n="exp.1.role">Senior Programmer / Control System Engineer</p>
+          <p class="when" data-astro-cid-t7edkloa data-i18n="exp.1.when">Mar 2022 – Present</p>
+        </header>
+        <div class="did" data-astro-cid-t7edkloa>
+          <ul role="list" class="dashes" data-astro-cid-t7edkloa>
+            <li data-astro-cid-t7edkloa data-i18n="exp.1.l1">Served as a technical point of contact for system integrators and large enterprise clients, including a large number of geographically distributed facilities belonging to one of the global leaders in the mining and metals industry. Diagnosed issues across equipment, networks and control software; reviewed vendor APIs and documentation to catch defects before deployment.</li>
+            <li data-astro-cid-t7edkloa data-i18n="exp.1.l2">Developed remote diagnostic scripts to help support teams investigate incidents without waiting for an initial site visit. Supported 3 client sites remotely and reduced average incident response time from 2 hours to 1 hour.</li>
+            <li data-astro-cid-t7edkloa data-i18n="exp.1.l3">Automated AV equipment setup, reducing commissioning time by 50% and saving 3 engineer-hours per rollout. Made configuration repeatable so engineers could spend more time on system validation and handover.</li>
+            <li data-astro-cid-t7edkloa data-i18n="exp.1.l4">Standardized control across 40+ rooms by integrating Crestron, audio equipment, matrix switches and video walls. Gave users consistent controls and support teams a common troubleshooting workflow across 5 buildings or sites.</li>
+            <li data-astro-cid-t7edkloa data-i18n="exp.1.l5">Developed control logic in SIMPL, SIMPL+ and JavaScript for 30+ conference rooms and boardrooms across corporate and public-sector projects, including environments with strict compliance requirements. The work supported day-to-day meetings and videoconferencing across rooms with different equipment and layouts.</li>
+            <li data-astro-cid-t7edkloa data-i18n="exp.1.l6">Onboarded and mentored 2 junior programmers, reviewed code and developed internal control-system programming standards to make implementations more consistent and easier to maintain.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="job grid-9" style="--mark:var(--job-2)" data-astro-cid-t7edkloa>
+        <header data-astro-cid-t7edkloa>
+          <h3 data-astro-cid-t7edkloa data-i18n="exp.2.name">Cesca</h3>
+          <p class="role" data-astro-cid-t7edkloa data-i18n="exp.2.role">Control System Programmer / UI Developer</p>
+          <p class="when" data-astro-cid-t7edkloa data-i18n="exp.2.when">Jan 2021 – Mar 2022</p>
+        </header>
+        <div class="did" data-astro-cid-t7edkloa>
+          <ul role="list" class="dashes" data-astro-cid-t7edkloa>
+            <li data-astro-cid-t7edkloa data-i18n="exp.2.l1">Programmed Crestron and Extron control systems for 20+ corporate and public-sector multimedia and videoconferencing rooms. Integrated audio processors, LED video walls and professional displays so users could operate equipment from a single interface.</li>
+            <li data-astro-cid-t7edkloa data-i18n="exp.2.l2">Designed and standardized touch-panel interfaces in VTPro-e to give users a familiar workflow across rooms and simplify handover.</li>
+            <li data-astro-cid-t7edkloa data-i18n="exp.2.l3">Consolidated 20 device profiles into a shared reference, reducing the time to find an existing command from 30 min to 10 min and making it easier to reuse integration data across projects.</li>
+            <li data-astro-cid-t7edkloa data-i18n="exp.2.l4">Performed acceptance testing and commissioning, prepared as-built documentation, and maintained configuration backups so customer teams had a reliable handover and a reference for future maintenance.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="job grid-9" style="--mark:var(--job-3)" data-astro-cid-t7edkloa>
+        <header data-astro-cid-t7edkloa>
+          <h3 data-astro-cid-t7edkloa data-i18n="exp.3.name">Astronis</h3>
+          <p class="role" data-astro-cid-t7edkloa data-i18n="exp.3.role">Programmer Assistant</p>
+          <p class="when" data-astro-cid-t7edkloa data-i18n="exp.3.when">Apr 2016 – Dec 2020</p>
+        </header>
+        <div class="did" data-astro-cid-t7edkloa>
+          <ul role="list" class="dashes" data-astro-cid-t7edkloa>
+            <li data-astro-cid-t7edkloa data-i18n="exp.3.l1">Helped install, configure and test multimedia, videoconferencing and structured cabling systems at 20+ customer sites, working with senior engineers to prepare systems for operational handover.</li>
+            <li data-astro-cid-t7edkloa data-i18n="exp.3.l2">Supported control-system programming and configuration of DSPs and matrix switchers; assisted with on-site troubleshooting and acceptance checks across equipment and signal paths.</li>
+            <li data-astro-cid-t7edkloa data-i18n="exp.3.l3">Prepared as-built documentation and trained 20+ end users on day-to-day operation so customer teams could use the systems independently after handover.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section grid-12" aria-label="Additional Project" id="projects" data-astro-cid-s72fpojj>
+    <h2 class="title" data-astro-cid-s72fpojj data-i18n="proj.title">Additional Project</h2>
+    <div class="body" data-astro-cid-s72fpojj>
+      <article class="project grid-9" data-astro-cid-uohlcdsh>
+        <header data-astro-cid-uohlcdsh>
+          <h3 data-astro-cid-uohlcdsh>AVCommander</h3>
+          <p class="mt-1.5 leading-[1.3] font-medium" data-astro-cid-uohlcdsh data-i18n="proj.sub">AVCommander - Independent iPhone and iPad app | User guide | Command library</p>
+        </header>
+        <div class="about" data-astro-cid-uohlcdsh>
+          <ul role="list" class="dashes" data-astro-cid-uohlcdsh>
+            <li data-astro-cid-uohlcdsh data-i18n="proj.l1">Designed and built a SwiftUI application that generates control screens from device configurations. Buttons, toggles and sliders send commands to networked hardware, allowing different devices to be controlled through one interface.</li>
+            <li data-astro-cid-uohlcdsh data-i18n="proj.l2">Implemented communication using VISCA, PJLink and REST. Maintains 25+ device command configurations with JSON import and export, and tested the app on 50+ device models from 30+ manufacturers.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section grid-12" aria-label="Education, Certifications & Languages" data-astro-cid-s72fpojj>
+    <h2 class="title" data-astro-cid-s72fpojj data-i18n="edu.title">Education, Certifications &amp; Languages</h2>
+    <div class="body" data-astro-cid-s72fpojj>
+      <div class="degrees" data-astro-cid-fol4gmhx>
+        <div class="degree grid-9" data-astro-cid-fol4gmhx>
+          <h3 data-astro-cid-fol4gmhx data-i18n="edu.1.t">Bachelor's degree in Engineering</h3>
+          <div class="where" data-astro-cid-fol4gmhx>
+            <p data-astro-cid-fol4gmhx data-i18n="edu.1.where">Polytech University</p>
+            <p class="years" data-astro-cid-fol4gmhx>2012</p>
+          </div>
+        </div>
+        <div class="degree grid-9" data-astro-cid-fol4gmhx>
+          <h3 data-astro-cid-fol4gmhx data-i18n="edu.2.t">Selected certifications and training</h3>
+          <div class="where" data-astro-cid-fol4gmhx>
+            <p data-astro-cid-fol4gmhx data-i18n="edu.2.where">Dante Levels 1-3; AVIXA CTS-I; Kramer Programmer, Designer, AV Specialist and AV over IP; Biamp Tesira FORTE; Shure IMX P300 / MXA Series; Crestron P101/P201/P301; Extron Control Specialist.</p>
+          </div>
+        </div>
+      </div>
+      <div class="languages grid-9" data-astro-cid-fol4gmhx>
+        <h3 data-astro-cid-fol4gmhx data-i18n="lang.title">Languages</h3>
+        <ul role="list" data-astro-cid-fol4gmhx>
+          <li data-astro-cid-fol4gmhx><span data-astro-cid-fol4gmhx data-i18n="lang.en">English</span><span class="text-muted" data-astro-cid-fol4gmhx data-i18n="lang.enLvl">full working proficiency</span></li>
+          <li data-astro-cid-fol4gmhx><span data-astro-cid-fol4gmhx data-i18n="lang.ru">Russian</span><span class="text-muted" data-astro-cid-fol4gmhx data-i18n="lang.ruLvl">native</span></li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <section class="section" id="experience">
-    <div class="section-head"><h2>Professional experience</h2><span class="kicker">Career progression</span></div>
-    <div class="timeline">
-      <article class="job">
-        <div><div class="job-title">Senior Programmer / Control System Engineer</div><div class="job-sub">Auvix · Mar 2022 – Present</div></div>
-        <ul>
-          <li>Served as a technical point of contact for system integrators and large enterprise clients, including a large number of geographically distributed facilities belonging to one of the global leaders in the mining and metals industry. Diagnosed issues across equipment, networks and control software; reviewed vendor APIs and documentation to catch defects before deployment.</li>
-          <li>Developed remote diagnostic scripts to help support teams investigate incidents without waiting for an initial site visit. Supported 3 client sites remotely and reduced average incident response time from 2 hours to 1 hour.</li>
-          <li>Automated AV equipment setup, reducing commissioning time by 50% and saving 3 engineer-hours per rollout. Made configuration repeatable so engineers could spend more time on system validation and handover.</li>
-          <li>Standardized control across 40+ rooms by integrating Crestron, audio equipment, matrix switchers and video walls. Gave users consistent controls and support teams a common troubleshooting workflow across 5 buildings or sites.</li>
-          <li>Developed control logic in SIMPL, SIMPL+ and JavaScript for 30+ conference rooms and boardrooms across corporate and public-sector projects, including environments with strict compliance requirements. The work supported day-to-day meetings and videoconferencing across rooms with different equipment and layouts.</li>
-          <li>Onboarded and mentored 2 junior programmers, reviewed code and developed internal control-system programming standards to make implementations more consistent and easier to maintain.</li>
-        </ul>
-      </article>
-      <article class="job">
-        <div><div class="job-title">Control System Programmer / UI Developer</div><div class="job-sub">Cesca · Jan 2021 – Mar 2022</div></div>
-        <ul>
-          <li>Programmed Crestron and Extron control systems for 20+ corporate and public-sector multimedia and videoconferencing rooms. Integrated audio processors, LED video walls and professional displays so users could operate equipment from a single interface.</li>
-          <li>Designed and standardized touch-panel interfaces in VTPro-e to give users a familiar workflow across rooms and simplify handover.</li>
-          <li>Consolidated 20 device profiles into a shared reference, reducing the time to find an existing command from 30 min to 10 min and making it easier to reuse integration data across projects.</li>
-          <li>Performed acceptance testing and commissioning, prepared as-built documentation, and maintained configuration backups so customer teams had a reliable handover and a reference for future maintenance.</li>
-        </ul>
-      </article>
-      <article class="job">
-        <div><div class="job-title">Programmer Assistant</div><div class="job-sub">Astronis · Apr 2016 – Dec 2020</div></div>
-        <ul>
-          <li>Helped install, configure and test multimedia, videoconferencing and structured cabling systems at 20+ customer sites, working with senior engineers to prepare systems for operational handover.</li>
-          <li>Supported control-system programming and configuration of DSPs and matrix switchers; assisted with on-site troubleshooting and acceptance checks across equipment and signal paths.</li>
-          <li>Prepared as-built documentation and trained 20+ end users on day-to-day operation so customer teams could use the systems independently after handover.</li>
-        </ul>
-      </article>
-    </div>
-  </section>
-
-  <section class="section" id="skills">
-    <div class="section-head"><h2>Skills &amp; technology</h2><span class="kicker">Technical toolkit</span></div>
-    <div class="skills-grid">
-      <div class="skill"><h3>Application engineering</h3><p>Partner and client support · Technical troubleshooting · Remote diagnostics · Manufacturer API validation · Training and handover documentation</p></div>
-      <div class="skill"><h3>Device integration</h3><p>REST APIs · WebSocket · TCP/IP · Serial communications · VISCA · PJLink · JavaScript · SIMPL / SIMPL+ · SwiftUI</p></div>
-      <div class="skill"><h3>Networked systems</h3><p>AV-over-IP · Switch configuration · Multicast · QoS · Dante routing and clocking · LAN / WLAN · Enterprise AV/UC environments</p></div>
-      <div class="skill"><h3>Control platforms</h3><p>Crestron · Extron · Kramer · iOS · Zoom Rooms · Microsoft Teams Rooms · Cisco Webex</p></div>
-      <div class="skill"><h3>Hardware ecosystem</h3><p>Biamp · Shure (MXA series) · Symetrix · BSS · Matrix switchers · Video walls (Samsung, Absen, SiliconCore, Novastar) · PTZ cameras · Projectors</p></div>
-      <div class="skill"><h3>Engineering collaboration</h3><p>Cross-functional collaboration · Code standards and reviews · Mentoring · Knowledge sharing · Enterprise AV/UC</p></div>
-    </div>
-    <div style="border-top:1px solid var(--line);margin-top:25px;padding-top:20px">
-      <h3 style="font-size:14px;margin:0 0 8px">Education, certifications &amp; languages</h3>
-      <p class="certs">Bachelor’s degree in Engineering — Polytech University, 2012. Selected certifications and training: Dante Levels 1–3; AVIXA CTS-I; Kramer Programmer, Designer, AV Specialist and AV over IP; Biamp Tesira FORTE; Shure IMX P300 / MXA Series; Crestron P101/P201/P301; Extron Control Specialist. English — full working proficiency.</p>
-    </div>
-  </section>
-
-  <section class="contact" id="contact">
-    <div><h2>Let’s connect</h2><p>Available for application engineering, device integration, product &amp; partner support and networked AV/UC roles. WhatsApp: +66 (97) 165 2485.</p></div>
-    <a class="btn" href="mailto:alexastafew@gmail.com">Text Me</a>
+  <section aria-label="Download PDF" class="export" data-astro-cid-xt7fgf62 id="contact">
+    <a href="https://drive.google.com/uc?export=download&id=1O7asUbMcgdF6aopGtaZ0u_JZea3fJh34" target="_blank" rel="noreferrer" class="main display" data-astro-cid-xt7fgf62 data-i18n="export.pdf">Download PDF</a>
+    <a href="https://wa.me/66971652485" target="_blank" rel="noreferrer" class="link" data-astro-cid-xt7fgf62>WhatsApp +66 (97) 165 2485</a>
   </section>
 </main>
-<footer><div class="wrap">© <span id="year">2026</span> Alex Astafyev · <a href="https://github.io" target="_blank" rel="noopener">Portfolio</a> · <a href="https://github.com" target="_blank" rel="noopener">GitHub</a></div></footer>
-<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+
+<div class="wrap">
+  <footer class="mt-6 pb-12 text-[0.9375rem] text-muted">
+    <div class="grid-12 print:hidden">
+      <p class="col-span-6">alastafew.github.io</p>
+      <p class="col-span-3" data-i18n="footer.loc">Bangkok, Thailand</p>
+      <p class="col-span-3">© <span id="year"></span> <span data-i18n="footer.name">Alex Astafew</span></p>
+    </div>
+    <p class="hidden print:block">alastafew.github.io, © <span id="year-print"></span> Alex Astafew</p>
+  </footer>
+</div>
+
+<script type="module">
+const I18N = {
+  en: {
+    "skip":"Skip to main content",
+    "nav.cv":"CV","nav.projects":"Projects",
+    "name":"Alex Astafew","title":"Application Engineer",
+    "cta.pdf":"Download PDF",
+    "summary.h":"Professional Profile",
+    "summary":"Application engineering and control systems specialist with 10+ years of experience integrating networked devices from multiple manufacturers and supporting the teams that deploy and operate them. Troubleshoots problems across hardware, networks and software, validates vendor APIs and turns technical findings into actionable guidance for clients and integration partners. Brings a background in enterprise AV/UC and device control to application engineering roles in connected products, networked systems and technical partner support.",
+    "c.email":"Email",
+    "skills.title":"Key skills",
+    "skills.1.t":"Application engineering","skills.1.d":"Partner and client support, technical troubleshooting, remote diagnostics, manufacturer API validation, training and handover documentation.",
+    "skills.2.t":"Device integration","skills.2.d":"REST APIs, WebSocket, TCP/IP, serial communications, VISCA and PJLink; JavaScript, SIMPL/SIMPL+ and SwiftUI.",
+    "skills.3.t":"Networked systems","skills.3.d":"AV-over-IP, switch configuration, multicast, QoS, Dante routing and clocking, LAN/WLAN; enterprise AV/UC environments.",
+    "exp.title":"Professional Experience",
+    "exp.1.role":"Senior Programmer / Control System Engineer","exp.1.when":"Mar 2022 – Present",
+    "exp.1.l1":"Served as a technical point of contact for system integrators and large enterprise clients, including a large number of geographically distributed facilities belonging to one of the global leaders in the mining and metals industry. Diagnosed issues across equipment, networks and control software; reviewed vendor APIs and documentation to catch defects before deployment.",
+    "exp.1.l2":"Developed remote diagnostic scripts to help support teams investigate incidents without waiting for an initial site visit. Supported 3 client sites remotely and reduced average incident response time from 2 hours to 1 hour.",
+    "exp.1.l3":"Automated AV equipment setup, reducing commissioning time by 50% and saving 3 engineer-hours per rollout. Made configuration repeatable so engineers could spend more time on system validation and handover.",
+    "exp.1.l4":"Standardized control across 40+ rooms by integrating Crestron, audio equipment, matrix switches and video walls. Gave users consistent controls and support teams a common troubleshooting workflow across 5 buildings or sites.",
+    "exp.1.l5":"Developed control logic in SIMPL, SIMPL+ and JavaScript for 30+ conference rooms and boardrooms across corporate and public-sector projects, including environments with strict compliance requirements. The work supported day-to-day meetings and videoconferencing across rooms with different equipment and layouts.",
+    "exp.1.l6":"Onboarded and mentored 2 junior programmers, reviewed code and developed internal control-system programming standards to make implementations more consistent and easier to maintain.",
+    "exp.2.name":"Cesca","exp.2.role":"Control System Programmer / UI Developer","exp.2.when":"Jan 2021 – Mar 2022",
+    "exp.2.l1":"Programmed Crestron and Extron control systems for 20+ corporate and public-sector multimedia and videoconferencing rooms. Integrated audio processors, LED video walls and professional displays so users could operate equipment from a single interface.",
+    "exp.2.l2":"Designed and standardized touch-panel interfaces in VTPro-e to give users a familiar workflow across rooms and simplify handover.",
+    "exp.2.l3":"Consolidated 20 device profiles into a shared reference, reducing the time to find an existing command from 30 min to 10 min and making it easier to reuse integration data across projects.",
+    "exp.2.l4":"Performed acceptance testing and commissioning, prepared as-built documentation, and maintained configuration backups so customer teams had a reliable handover and a reference for future maintenance.",
+    "exp.3.name":"Astronis","exp.3.role":"Programmer Assistant","exp.3.when":"Apr 2016 – Dec 2020",
+    "exp.3.l1":"Helped install, configure and test multimedia, videoconferencing and structured cabling systems at 20+ customer sites, working with senior engineers to prepare systems for operational handover.",
+    "exp.3.l2":"Supported control-system programming and configuration of DSPs and matrix switchers; assisted with on-site troubleshooting and acceptance checks across equipment and signal paths.",
+    "exp.3.l3":"Prepared as-built documentation and trained 20+ end users on day-to-day operation so customer teams could use the systems independently after handover.",
+    "proj.title":"Additional Project",
+    "proj.sub":"AVCommander - Independent iPhone and iPad app | User guide | Command library",
+    "proj.l1":"Designed and built a SwiftUI application that generates control screens from device configurations. Buttons, toggles and sliders send commands to networked hardware, allowing different devices to be controlled through one interface.",
+    "proj.l2":"Implemented communication using VISCA, PJLink and REST. Maintains 25+ device command configurations with JSON import and export, and tested the app on 50+ device models from 30+ manufacturers.",
+    "edu.title":"Education, Certifications & Languages",
+    "edu.1.t":"Bachelor's degree in Engineering","edu.1.where":"Polytech University",
+    "edu.2.t":"Selected certifications and training",
+    "edu.2.where":"Dante Levels 1-3; AVIXA CTS-I; Kramer Programmer, Designer, AV Specialist and AV over IP; Biamp Tesira FORTE; Shure IMX P300 / MXA Series; Crestron P101/P201/P301; Extron Control Specialist.",
+    "lang.title":"Languages","lang.en":"English","lang.enLvl":"full working proficiency","lang.ru":"Russian","lang.ruLvl":"native",
+    "export.pdf":"Download PDF",
+    "footer.loc":"Bangkok, Thailand","footer.name":"Alex Astafew"
+  },
+  ru: {
+    "skip":"Перейти к основному содержанию",
+    "nav.cv":"Резюме","nav.projects":"Проекты",
+    "name":"Александр Астафьев","title":"Инженер-программист",
+    "cta.pdf":"Скачать PDF",
+    "summary.h":"О себе",
+    "summary":"Инженер-программист оборудования и специалист по системам управления с опытом 10+ лет интеграции сетевых устройств от различных производителей и техподдержки команд, занимающихся их настройкой и эксплуатацией. Диагностирует неисправности на стыке оборудования, сетей и программного обеспечения, использует API производителей и превращает технические решения в понятные системы для клиентов и партнеров-интеграторов. Применяет опыт работы с корпоративными AV/UC-системами и управлением оборудованием в задачах интеграции сетевых продуктов и технической поддержки партнеров.",
+    "c.email":"Email",
+    "skills.title":"Ключевые навыки",
+    "skills.1.t":"Языки","skills.1.d":"JavaScript, Swift (SwiftUI), Bash",
+    "skills.2.t":"Протоколы и стандарты","skills.2.d":"REST API, WebSocket, TCP/IP, VISCA, PJLink, Dante, multicast, QoS",
+    "skills.3.t":"Платформы","skills.3.d":"Crestron (SIMPL, SIMPL+), Extron, iRidi (iRidium Studio), Biamp, Shure, Kramer",
+    "exp.title":"Опыт работы",
+    "exp.1.role":"Ведущий инженер-программист систем управления AV","exp.1.when":"Март 2022 – настоящее время",
+    "exp.1.l1":"Был техническим контактным лицом для системных интеграторов и крупных корпоративных клиентов. Вел распределенные объекты одного из мировых лидеров горнодобывающей и металлургической промышленности. Диагностировал неисправности оборудования, сетей и ПО управления (troubleshooting, bug fixing), анализировал API и документацию поставщиков, чтобы оценить эффективность решений до внедрения.",
+    "exp.1.l2":"Разработал скрипты для удаленной диагностики, помогающие группам поддержки расследовать инциденты удаленно. Оказывал удаленную поддержку трем корпоративным клиентам и сократил среднее время реагирования на инциденты с 2 часов до 1 часа.",
+    "exp.1.l3":"Автоматизировал настройку AV-оборудования, сократил время ввода в эксплуатацию на 50%, что сэкономило 3 часа работы инженеров на каждом этапе развертывания. Обеспечил повторяемость конфигурации, позволив инженерам уделять больше времени проверке системы и передаче объекта.",
+    "exp.1.l4":"Стандартизировал управление в 40+ помещениях за счет интеграции аудиооборудования, матричных коммутаторов и видеостен. Разработал единообразные элементы управления для пользователей и единый рабочий процесс устранения неполадок для групп поддержки 5 заказчиков.",
+    "exp.1.l5":"Разработал логику управления на iRidi и JavaScript для 30+ конференц-залов и переговорных комнат в рамках корпоративных и государственных проектов, включая помещения со строгими требованиями к соответственно стандартам. Система обеспечивала ежедневные совещания и видеоконференции.",
+    "exp.1.l6":"Обучил двух младших программистов, проводил проверку кода и разработал внутренние стандарты программирования систем управления, чтобы сделать реализации более согласованными и упростить их сопровождение.",
+    "exp.2.name":"Ческа","exp.2.role":"Программист по системам управления / Разработчик пользовательских интерфейсов","exp.2.when":"Январь 2021 – Март 2022",
+    "exp.2.l1":"Программировал системы управления Crestron и Extron для 20+ мультимедийных залов и комнат видеоконференцсвязи в корпоративном, государственном и банковском секторах. Интегрировал аудиопроцессоры, светодиодные (LED) видеостены и профессиональные дисплеи, чтобы пользователи могли управлять всем оборудованием из единого интерфейса.",
+    "exp.2.l2":"Разрабатывал и стандартизировал интерфейсы сенсорных панелей в VTPro-e, чтобы обеспечить пользователям привычный сценарий работы во всех помещениях и упростить сдачу проектов заказчику.",
+    "exp.2.l3":"Объединил 20+ профилей устройств в единую базу знаний - справочник устройств, что сократило время поиска нужной команды с 30 до 10 минут и упростило повторное использование данных об интеграции в новых проектах.",
+    "exp.2.l4":"Проводил приемо-сдаточные испытания и пусконаладочные работы, подготавливал исполнительную документацию и вел архив резервных копий конфигураций, обеспечивая командам заказчика надежную передачу систем в эксплуатацию и базу для дальнейшего обслуживания.",
+    "exp.3.name":"Астронис","exp.3.role":"Монтажник AV-Multimedia / Младший программист по системам управления","exp.3.when":"Апрель 2016 – Декабрь 2020",
+    "exp.3.l1":"Участвовал в монтаже, настройке и тестировании мультимедийных систем, видеоконференцсвязи и структурированных кабельных систем на 20+ объектах заказчиков, работая совместно со старшими инженерами при подготовке систем к сдаче в эксплуатацию.",
+    "exp.3.l2":"Участвовал в программировании систем управления, настройке аудиопроцессоров и матричных коммутаторов, помогал проводить диагностику неисправностей на объектах и приемо-сдаточные испытания оборудования и сигнальных трактов.",
+    "exp.3.l3":"Подготавливал исполнительную документацию и провел обучение 20+ конечных пользователей по ежедневной эксплуатации систем, чтобы сотрудники заказчика могли самостоятельно работать с оборудованием после сдачи объекта.",
+    "proj.title":"Дополнительный проект",
+    "proj.sub":"AVCommander - AV-приложение для iPhone и iPad | Руководство пользователя | Библиотека драйверов",
+    "proj.l1":"Спроектировал и разработал приложение на SwiftUI, которое генерирует экраны управления на основе конфигураций устройств. Кнопки, переключатели и слайдеры отправляют команды сетевому оборудованию, позволяя управлять различными устройствами из единого интерфейса. Интерфейс имеет динамически изменяемые элементы и группы предустановок.",
+    "proj.l2":"Реализовал взаимодействие по протоколам VISCA, PJLink и REST. Приложение поддерживает более 25 конфигураций команд и пополняемую библиотеку устройств с импортом/экспортом в JSON. Протестировал на 50+ моделях оборудования от 30+ производителей.",
+    "edu.title":"Образование",
+    "edu.1.t":"Высшее образование: инженер","edu.1.where":"Московский Политех (Московский политехнический университет), 2012",
+    "edu.2.t":"Сертификаты и тренинги",
+    "edu.2.where":"Dante Certification Levels 1-3 | AVIXA CTS-I | Kramer Programmer | iRidi Programmer | AV Specialist and AV over IP | Biamp Tesira FORTE | Shure IMX P300 / MXA Series | Crestron P101/P201/P301 | Extron Control Specialist",
+    "lang.title":"Языки","lang.en":"Английский","lang.enLvl":"B2 (Upper-Intermediate)","lang.ru":"Русский","lang.ruLvl":"родной",
+    "export.pdf":"Скачать PDF",
+    "footer.loc":"Бангкок, Таиланд","footer.name":"Александр Астафьев"
+  }
+};
+const langBtn = document.getElementById('langToggle');
+let currentLang = (new URLSearchParams(location.search).get('lang') === 'ru') ? 'ru' : 'en';
+const PDFS = {
+  en: "https://drive.google.com/uc?export=download&id=1O7asUbMcgdF6aopGtaZ0u_JZea3fJh34",
+  ru: "https://drive.google.com/uc?export=download&id=1GY5UCKP5Y2DZzDh1Bq2Z1riHejf3ENSc"
+};
+function applyLang(lang){
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  const dict = I18N[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (dict[key] !== undefined) el.textContent = dict[key];
+  });
+  document.title = lang === 'ru'
+    ? 'Александр Астафьев | Инженер-программист'
+    : 'Alex Astafew | Application Engineer';
+  langBtn.textContent = lang === 'ru' ? 'EN' : 'RU';
+  langBtn.setAttribute('aria-pressed', String(lang === 'ru'));
+
+  document.querySelectorAll('a[href*="drive.google.com"]').forEach(a => { a.href = PDFS[lang]; });
+  const url = new URL(location.href);
+  if (lang === 'ru') url.searchParams.set('lang','ru'); else url.searchParams.delete('lang');
+  history.replaceState(null, '', url);
+}
+langBtn.addEventListener('click', () => applyLang(currentLang === 'ru' ? 'en' : 'ru'));
+
+document.addEventListener('DOMContentLoaded', () => {
+  const btn = document.querySelector('[data-theme-toggle]');
+  btn?.addEventListener('click', () => {
+    const isDark = document.documentElement.classList.toggle('dark');
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    btn.setAttribute('aria-pressed', String(isDark));
+  });
+  applyLang(currentLang);
+
+  const y = new Date().getFullYear();
+  const yEl = document.getElementById('year');
+  if (yEl) yEl.textContent = y;
+  const yPrint = document.getElementById('year-print');
+  if (yPrint) yPrint.textContent = y;
+});
+</script>
 </body>
 </html>
