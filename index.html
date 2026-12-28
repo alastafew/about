@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-rig-built="2026">
+<html lang="en" data-rig-built="2026-12">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -40,6 +40,31 @@
 :root{--bg:#fff;--ink:#000;--muted:#5c5c5c;--faint:#767676;--line:#cfcfcf;--red:#e3000f;--job-1:#e3000f;--job-2:#000;--job-3:#8f8f8f;--job-1-text:#d1000e;--gutter:32px;--gap:24px}
 .dark{--bg:#000;--ink:#fff;--muted:#b0b0b0;--faint:#8c8c8c;--line:#444;--job-1:#ff3b3f;--job-2:#fff;--job-3:#8a8a8a;--job-1-text:#ff5a5d}
 @media (width<=640px){:root{--gutter:18px;--gap:16px}}
+.chart{font-variant-numeric:tabular-nums;font-size:.9375rem;line-height:1.2}
+.chart .lanes{gap:14px;display:flex}
+.chart .lane-labels{flex:0 0 150px}
+.chart .lane-label{align-items:center;height:30px;margin-bottom:8px;display:flex}
+.chart .lane-plot{flex:auto;min-width:0;position:relative}
+.chart .lane{height:30px;margin-bottom:8px;position:relative}
+.chart .gridline{background:var(--line);opacity:.6;width:1px;position:absolute;top:0;bottom:24px}
+.chart .bar{background:var(--bar);transform-origin:0;position:absolute;top:5px;bottom:5px}
+.chart .bar.is-education{border:1.5px solid var(--faint);background:0 0}
+.chart .bar.is-clipped{border-left:0}
+.chart .bar.is-clipped:before{content:"";border-block:1.5px solid var(--faint);width:12px;position:absolute;top:-1.5px;bottom:-1.5px;right:100%;mask-image:linear-gradient(270deg,#000,#0000)}
+.chart .bar-label{white-space:nowrap;background:var(--bg);font-size:.875rem;position:absolute;top:50%;transform:translateY(-50%)}
+.chart .bar-label.at-end{margin-left:8px}
+.chart .bar-label.at-start{margin-left:-8px;transform:translate(-100%,-50%)}
+.chart .axis{border-top:1px solid var(--line);height:24px;position:relative}
+.chart .tick{color:var(--muted);font-size:.8125rem;position:absolute;top:6px;transform:translate(-50%)}
+.chart .callout{letter-spacing:-.03em;background:var(--bg);font-size:1.75rem;font-weight:600;line-height:1.05;position:absolute}
+.chart .callout small{letter-spacing:0;color:var(--ink);font-size:.875rem;font-weight:400;display:block}
+@media (width<=720px){.chart .lanes{gap:10px}.chart .lane-labels{flex-basis:88px}.chart .lane-label{font-size:.8125rem;line-height:1.1}.chart .callout{font-size:1.3125rem}.chart .tick:nth-child(2n),.chart .bar-detail{display:none}}
+@media (prefers-reduced-motion:no-preference){.rise{animation:.32s ease-out backwards rise}.chart .bar{animation:sweep .22s ease-out var(--delay,0s) backwards}.chart .bar-label,.chart .callout{animation:.3s .3s backwards appear}}
+@keyframes rise{0%{opacity:0;transform:translateY(4px)}}
+@keyframes sweep{0%{transform:scaleX(0)}}
+@keyframes appear{0%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*,:before,:after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+@media print{@page{margin:12mm}html{color-scheme:light;font-size:12.5px}body{color:#000!important;background:#fff!important}body *{print-color-adjust:exact;letter-spacing:normal!important;animation:none!important}a{text-decoration:none!important}h1,h2,h3,h4{-moz-column-break-after:avoid;break-after:avoid}li,figure{-moz-column-break-inside:avoid;break-inside:avoid}}
 .hover\:bg-ink:hover{background-color:var(--ink)}.hover\:text-bg:hover{color:var(--bg)}.focus\:not-sr-only:focus{clip:auto;white-space:normal;width:auto;height:auto;margin:0;padding:0;position:static;overflow:visible}.focus\:absolute:focus{position:absolute}.focus\:left-4:focus{left:1rem}.focus\:top-4:focus{top:1rem}.focus\:z-\[60\]:focus{z-index:60}.focus\:bg-red:focus{background-color:var(--red)}.focus\:px-4:focus{padding-left:1rem;padding-right:1rem}.focus\:py-2:focus{padding-top:.5rem;padding-bottom:.5rem}.focus\:font-semibold:focus{font-weight:600}.focus\:text-white:focus{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.dark\:bg-ink:is(.dark *){background-color:var(--ink)}.dark\:bg-transparent:is(.dark *){background-color:#0000}.dark\:text-bg:is(.dark *){color:var(--bg)}.dark\:text-muted:is(.dark *){color:var(--muted)}@media print{.print\:block{display:block}.print\:hidden{display:none}}
 @font-face{font-family:Inter Tight Variable;font-style:normal;font-display:swap;font-weight:100 900;src:url(/_astro/inter-tight-cyrillic-ext-wght-normal.okcGN4Nq.woff2)format("woff2-variations");unicode-range:U+460-52F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
 @font-face{font-family:Inter Tight Variable;font-style:normal;font-display:swap;font-weight:100 900;src:url(/_astro/inter-tight-cyrillic-wght-normal.BS41q_Tv.woff2)format("woff2-variations");unicode-range:U+301,U+400-45F,U+490-491,U+4B0-4B1,U+2116}
@@ -89,6 +114,24 @@ figcaption[data-astro-cid-6eysc25k]{max-width:72ch;color:var(--muted);text-wrap:
 .now-label[data-astro-cid-smhgwjhw]{align-items:center;gap:7px;height:30px;font-size:.875rem;font-weight:600;display:flex;position:absolute;top:0;right:10px}
 .now-label[data-astro-cid-smhgwjhw]:before{content:"";background:var(--job-1);width:8px;height:8px}
 @media (width<=340px){.now-label[data-astro-cid-smhgwjhw]{display:none}}
+.group[data-astro-cid-afrgj3ms]+.group[data-astro-cid-afrgj3ms]{margin-top:22px}
+.group-head[data-astro-cid-afrgj3ms]{border-bottom:2px solid var(--bar);justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px;padding-bottom:8px;display:flex}
+.group-title[data-astro-cid-afrgj3ms]{flex-wrap:wrap;align-items:baseline;gap:2px 10px;display:flex}
+.group-title[data-astro-cid-afrgj3ms] b[data-astro-cid-afrgj3ms]{color:var(--ink);font-weight:600}
+.group[data-astro-cid-afrgj3ms].current .group-title[data-astro-cid-afrgj3ms] b[data-astro-cid-afrgj3ms]{color:var(--job-1-text)}
+.group-title[data-astro-cid-afrgj3ms] span[data-astro-cid-afrgj3ms]{color:var(--muted);font-size:.875rem}
+.group-callout[data-astro-cid-afrgj3ms]{white-space:nowrap;align-items:baseline;gap:8px;display:flex}
+.group-callout[data-astro-cid-afrgj3ms] b[data-astro-cid-afrgj3ms]{letter-spacing:-.03em;color:var(--ink);font-size:1.375rem;font-weight:600;line-height:1}
+.group[data-astro-cid-afrgj3ms].current .group-callout[data-astro-cid-afrgj3ms] b[data-astro-cid-afrgj3ms]{color:var(--job-1-text)}
+.group-callout[data-astro-cid-afrgj3ms] small[data-astro-cid-afrgj3ms]{color:var(--muted);font-size:.875rem}
+.group[data-astro-cid-afrgj3ms] .gridline[data-astro-cid-afrgj3ms]{bottom:0}
+.group[data-astro-cid-afrgj3ms] .bar[data-astro-cid-afrgj3ms]{min-width:5px}
+.group[data-astro-cid-afrgj3ms] .lane[data-astro-cid-afrgj3ms]:last-child{margin-bottom:0}
+.bar-label[data-astro-cid-afrgj3ms] b[data-astro-cid-afrgj3ms]{font-weight:600}
+.group[data-astro-cid-afrgj3ms].current .bar-label[data-astro-cid-afrgj3ms] b[data-astro-cid-afrgj3ms]{color:var(--job-1-text)}
+.axis-row[data-astro-cid-afrgj3ms]{margin-top:8px}
+.axis-row[data-astro-cid-afrgj3ms] .tick[data-astro-cid-afrgj3ms]:nth-child(2n){display:block}
+@media (width<=720px){.group-callout[data-astro-cid-afrgj3ms] b[data-astro-cid-afrgj3ms]{font-size:1.1875rem}.group-callout[data-astro-cid-afrgj3ms]{flex-direction:column;align-items:flex-end;gap:2px}.group-callout[data-astro-cid-afrgj3ms] small[data-astro-cid-afrgj3ms],.bar-label[data-astro-cid-afrgj3ms]{font-size:.8125rem}.bar-label[data-astro-cid-afrgj3ms].at-end{margin-left:6px}}
 .numbers[data-astro-cid-iml7qiih]{gap:16px var(--gap);grid-template-columns:repeat(2,minmax(0,1fr));margin:28px 0 44px;display:grid}
 .number[data-astro-cid-iml7qiih]{border-top:2px solid var(--ink);-moz-column-break-inside:avoid;break-inside:avoid;padding:14px 0}
 .number[data-astro-cid-iml7qiih]:nth-child(2){border-color:var(--red);background:var(--red);color:#fff;padding-inline:14px}
@@ -171,6 +214,11 @@ li[data-astro-cid-fol4gmhx]{grid-template-columns:7em auto;align-items:center;di
   <header class="hero grid-12" data-astro-cid-3dyacs3t>
     <h1 class="name display rise" data-astro-cid-3dyacs3t data-i18n="name">Alex Astafew</h1>
     <p class="title" data-astro-cid-3dyacs3t data-i18n="title">Application Engineer</p>
+    <dl class="facts" data-astro-cid-3dyacs3t>
+      <div data-astro-cid-3dyacs3t><dt data-astro-cid-3dyacs3t data-i18n="facts.location">Location</dt><dd data-astro-cid-3dyacs3t data-i18n="facts.locationVal">Bangkok, Thailand</dd></div>
+      <div data-astro-cid-3dyacs3t><dt data-astro-cid-3dyacs3t data-i18n="facts.mode">Work mode</dt><dd data-astro-cid-3dyacs3t data-i18n="facts.modeVal">Remote</dd></div>
+      <div data-astro-cid-3dyacs3t><dt data-astro-cid-3dyacs3t data-i18n="facts.now">Now at</dt><dd data-astro-cid-3dyacs3t>Auvix</dd></div>
+    </dl>
     <div class="cta" data-astro-cid-3dyacs3t>
       <div class="relative flex print:hidden" data-download-scope data-astro-cid-3dyacs3t>
         <a href="https://drive.google.com/uc?export=download&id=1O7asUbMcgdF6aopGtaZ0u_JZea3fJh34" target="_blank" rel="noreferrer" class="action flex-1" data-astro-cid-3dyacs3t>
@@ -201,6 +249,150 @@ li[data-astro-cid-fol4gmhx]{grid-template-columns:7em auto;align-items:center;di
       </a>
     </nav>
   </header>
+
+  <section aria-label="Key results" data-astro-cid-iml7qiih>
+    <h2 class="sr-only" data-astro-cid-iml7qiih data-i18n="results.h">Key results</h2>
+    <div class="numbers" data-astro-cid-iml7qiih>
+      <div class="number" data-astro-cid-iml7qiih>
+        <p class="value" data-astro-cid-iml7qiih><span data-rig-count data-rig-years data-astro-cid-iml7qiih>10+</span><small data-astro-cid-iml7qiih data-i18n="results.years"> years</small></p>
+        <p class="label" data-astro-cid-iml7qiih data-i18n="results.1">in networked device integration</p>
+      </div>
+      <div class="number" data-astro-cid-iml7qiih>
+        <p class="value" data-astro-cid-iml7qiih><span data-rig-count data-astro-cid-iml7qiih>40+</span></p>
+        <p class="label" data-astro-cid-iml7qiih data-i18n="results.2">rooms standardized into one control ecosystem</p>
+      </div>
+      <div class="number" data-astro-cid-iml7qiih>
+        <p class="value" data-astro-cid-iml7qiih><span data-astro-cid-iml7qiih>−50%</span></p>
+        <p class="label" data-astro-cid-iml7qiih data-i18n="results.3">commissioning time, 3 engineer-hours saved per rollout</p>
+      </div>
+      <div class="number" data-astro-cid-iml7qiih>
+        <p class="value" data-astro-cid-iml7qiih><span data-rig-count data-astro-cid-iml7qiih>25+</span></p>
+        <p class="label" data-astro-cid-iml7qiih data-i18n="results.4">device command configurations in AVCommander</p>
+      </div>
+    </div>
+
+    <figure class="figure grid-12" data-astro-cid-6eysc25k>
+      <div class="head" data-astro-cid-6eysc25k>
+        <span class="muted" data-astro-cid-6eysc25k data-i18n="fig1.label">Fig. 1</span>
+        <h3 data-astro-cid-6eysc25k data-i18n="fig1.title">Career timeline</h3>
+      </div>
+      <div class="chart" aria-hidden="true" data-astro-cid-6eysc25k>
+        <div class="lanes" data-astro-cid-smhgwjhw>
+          <div class="lane-labels" data-astro-cid-smhgwjhw>
+            <span class="lane-label" data-astro-cid-smhgwjhw data-i18n="lane.edu">Polytech</span>
+            <span class="lane-label" data-astro-cid-smhgwjhw data-i18n="lane.astronis">Astronis</span>
+            <span class="lane-label" data-astro-cid-smhgwjhw data-i18n="lane.cesca">Cesca</span>
+            <span class="lane-label" data-astro-cid-smhgwjhw>Auvix</span>
+          </div>
+          <div class="lane-plot" data-wf-plot data-astro-cid-smhgwjhw>
+            <div class="gridline" data-wf-gridline style="left:0.00%" data-astro-cid-smhgwjhw></div>
+            <div class="gridline" data-wf-gridline style="left:14.46%" data-astro-cid-smhgwjhw></div>
+            <div class="gridline" data-wf-gridline style="left:28.92%" data-astro-cid-smhgwjhw></div>
+            <div class="gridline" data-wf-gridline style="left:43.37%" data-astro-cid-smhgwjhw></div>
+            <div class="gridline" data-wf-gridline style="left:57.83%" data-astro-cid-smhgwjhw></div>
+            <div class="gridline" data-wf-gridline style="left:72.29%" data-astro-cid-smhgwjhw></div>
+            <div class="gridline" data-wf-gridline style="left:86.75%" data-astro-cid-smhgwjhw></div>
+            <div class="lane" data-wf-lane data-astro-cid-smhgwjhw>
+              <div class="bar is-education is-clipped" data-wf-bar style="left:0.00%; width:14.46%; --bar:var(--faint); --delay:0.02s" data-astro-cid-smhgwjhw></div>
+              <span class="bar-label at-end" data-wf-dur style="left:14.46%" data-astro-cid-smhgwjhw>4y, from 2012</span>
+            </div>
+            <div class="lane" data-wf-lane data-astro-cid-smhgwjhw>
+              <div class="bar" data-wf-bar style="left:0.00%; width:48.19%; --bar:var(--job-3); --delay:0.08s" data-astro-cid-smhgwjhw></div>
+              <span class="bar-label at-end" data-wf-dur style="left:48.19%" data-astro-cid-smhgwjhw>4y 9m</span>
+            </div>
+            <div class="lane" data-wf-lane data-astro-cid-smhgwjhw>
+              <div class="bar" data-wf-bar style="left:48.19%; width:14.46%; --bar:var(--job-2); --delay:0.14s" data-astro-cid-smhgwjhw></div>
+              <span class="bar-label at-end" data-wf-dur style="left:62.65%" data-astro-cid-smhgwjhw>1y 2m</span>
+            </div>
+            <div class="lane" data-wf-lane data-astro-cid-smhgwjhw>
+              <div class="bar" data-wf-bar style="left:62.65%; width:37.35%; --bar:var(--job-1); --delay:0.20s" data-astro-cid-smhgwjhw></div>
+              <span class="bar-label at-start" data-wf-dur style="left:62.65%" data-astro-cid-smhgwjhw>4y 9m</span>
+            </div>
+            <div class="now" data-astro-cid-smhgwjhw></div>
+            <span class="now-label" data-astro-cid-smhgwjhw data-i18n="now">Now</span>
+            <div class="axis" data-wf-axis data-astro-cid-smhgwjhw>
+              <span class="tick" data-wf-tick style="left:0.00%" data-astro-cid-smhgwjhw>2016</span>
+              <span class="tick" data-wf-tick style="left:14.46%" data-astro-cid-smhgwjhw>2017</span>
+              <span class="tick" data-wf-tick style="left:28.92%" data-astro-cid-smhgwjhw>2018</span>
+              <span class="tick" data-wf-tick style="left:43.37%" data-astro-cid-smhgwjhw>2019</span>
+              <span class="tick" data-wf-tick style="left:57.83%" data-astro-cid-smhgwjhw>2020</span>
+              <span class="tick" data-wf-tick style="left:72.29%" data-astro-cid-smhgwjhw>2021</span>
+              <span class="tick" data-wf-tick style="left:86.75%" data-astro-cid-smhgwjhw>2022</span>
+            </div>
+          </div>
+        </div>
+        <script type="application/json" data-rig-timeline>
+        {"experience":[
+          {"company":"Auvix","period":"03/2022 - Present"},
+          {"company":"Cesca","period":"01/2021 - 03/2022"},
+          {"company":"Astronis","period":"04/2016 - 12/2020"}
+        ],
+        "education":[{"period":"2008 - 2012"}],
+        "eduLabel":"Polytech"}
+        </script>
+      </div>
+      <figcaption data-astro-cid-6eysc25k data-i18n="fig1.caption">The chart shows university and three employers. I finished my engineering degree in 2012 and have been working in networked device integration and control systems since 2016. There were no gaps between jobs.</figcaption>
+    </figure>
+
+    <figure class="figure grid-12" data-astro-cid-6eysc25k>
+      <div class="head" data-astro-cid-6eysc25k>
+        <span class="muted" data-astro-cid-6eysc25k data-i18n="fig2.label">Fig. 2</span>
+        <h3 data-astro-cid-6eysc25k data-i18n="fig2.title">Incident response time, before and after</h3>
+        <span class="muted" data-astro-cid-6eysc25k data-i18n="fig2.unit">Hours, linear scale</span>
+      </div>
+      <div class="chart" aria-hidden="true" data-astro-cid-6eysc25k>
+        <div class="runtime" data-astro-cid-afrgj3ms>
+          <div class="groups" data-astro-cid-afrgj3ms>
+            <div class="group current" style="--bar:var(--job-1)" data-astro-cid-afrgj3ms>
+              <div class="group-head" data-astro-cid-afrgj3ms>
+                <div class="group-title" data-astro-cid-afrgj3ms>
+                  <b data-astro-cid-afrgj3ms>Auvix</b>
+                  <span data-astro-cid-afrgj3ms data-i18n="fig2.g1">Remote diagnostics</span>
+                </div>
+                <div class="group-callout" data-astro-cid-afrgj3ms>
+                  <b data-astro-cid-afrgj3ms>−50%</b>
+                  <small data-astro-cid-afrgj3ms data-i18n="fig2.g1s">2 hours to 1 hour</small>
+                </div>
+              </div>
+              <div class="lanes" data-astro-cid-afrgj3ms>
+                <div class="lane-labels" data-astro-cid-afrgj3ms>
+                  <span class="lane-label" data-astro-cid-afrgj3ms data-i18n="before">Before</span>
+                  <span class="lane-label" data-astro-cid-afrgj3ms data-i18n="after">After</span>
+                </div>
+                <div class="lane-plot" data-astro-cid-afrgj3ms>
+                  <div class="gridline" style="left:0.00%" data-astro-cid-afrgj3ms></div>
+                  <div class="gridline" style="left:25.00%" data-astro-cid-afrgj3ms></div>
+                  <div class="gridline" style="left:50.00%" data-astro-cid-afrgj3ms></div>
+                  <div class="gridline" style="left:75.00%" data-astro-cid-afrgj3ms></div>
+                  <div class="lane" data-astro-cid-afrgj3ms>
+                    <div class="bar" style="left:0; width:100.00%; --delay:0.04s" data-astro-cid-afrgj3ms></div>
+                    <span class="bar-label at-end" style="left:100.00%" data-astro-cid-afrgj3ms><b data-astro-cid-afrgj3ms>2 h</b></span>
+                  </div>
+                  <div class="lane" data-astro-cid-afrgj3ms>
+                    <div class="bar" style="left:0; width:50.00%; --delay:0.10s" data-astro-cid-afrgj3ms></div>
+                    <span class="bar-label at-end" style="left:50.00%" data-astro-cid-afrgj3ms><b data-astro-cid-afrgj3ms>1 h</b></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="lanes axis-row" data-astro-cid-afrgj3ms>
+            <div class="lane-labels" aria-hidden="true" data-astro-cid-afrgj3ms></div>
+            <div class="lane-plot" data-astro-cid-afrgj3ms>
+              <div class="axis" data-astro-cid-afrgj3ms>
+                <span class="tick" style="left:0.00%" data-astro-cid-afrgj3ms>0</span>
+                <span class="tick" style="left:25.00%" data-astro-cid-afrgj3ms>0.5</span>
+                <span class="tick" style="left:50.00%" data-astro-cid-afrgj3ms>1</span>
+                <span class="tick" style="left:75.00%" data-astro-cid-afrgj3ms>1.5</span>
+                <span class="tick" style="left:100.00%" data-astro-cid-afrgj3ms>2</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption data-astro-cid-6eysc25k data-i18n="fig2.caption">Remote diagnostic scripts cut average incident response time from 2 hours to 1 hour.</figcaption>
+    </figure>
+  </section>
 
   <section class="section grid-12" aria-label="Key skills" data-astro-cid-s72fpojj>
     <h2 class="title" data-astro-cid-s72fpojj data-i18n="skills.title">Key skills</h2>
@@ -345,10 +537,25 @@ const I18N = {
     "skip":"Skip to main content",
     "nav.cv":"CV","nav.projects":"Projects",
     "name":"Alex Astafew","title":"Application Engineer",
+    "facts.location":"Location","facts.locationVal":"Bangkok, Thailand",
+    "facts.mode":"Work mode","facts.modeVal":"Remote",
+    "facts.now":"Now at",
     "cta.pdf":"Download PDF",
     "summary.h":"Professional Profile",
     "summary":"Application engineering and control systems specialist with 10+ years of experience integrating networked devices from multiple manufacturers and supporting the teams that deploy and operate them. Troubleshoots problems across hardware, networks and software, validates vendor APIs and turns technical findings into actionable guidance for clients and integration partners. Brings a background in enterprise AV/UC and device control to application engineering roles in connected products, networked systems and technical partner support.",
     "c.email":"Email",
+    "results.h":"Key results","results.years":" years",
+    "results.1":"in networked device integration",
+    "results.2":"rooms standardized into one control ecosystem",
+    "results.3":"commissioning time, 3 engineer-hours saved per rollout",
+    "results.4":"device command configurations in AVCommander",
+    "fig1.label":"Fig. 1","fig1.title":"Career timeline",
+    "fig1.caption":"The chart shows university and three employers. I finished my engineering degree in 2012 and have been working in networked device integration and control systems since 2016. There were no gaps between jobs.",
+    "lane.edu":"Polytech","lane.astronis":"Astronis","lane.cesca":"Cesca","now":"Now",
+    "fig2.label":"Fig. 2","fig2.title":"Incident response time, before and after","fig2.unit":"Hours, linear scale",
+    "fig2.g1":"Remote diagnostics","fig2.g1s":"2 hours to 1 hour",
+    "before":"Before","after":"After",
+    "fig2.caption":"Remote diagnostic scripts cut average incident response time from 2 hours to 1 hour.",
     "skills.title":"Key skills",
     "skills.1.t":"Application engineering","skills.1.d":"Partner and client support, technical troubleshooting, remote diagnostics, manufacturer API validation, training and handover documentation.",
     "skills.2.t":"Device integration","skills.2.d":"REST APIs, WebSocket, TCP/IP, serial communications, VISCA and PJLink; JavaScript, SIMPL/SIMPL+ and SwiftUI.",
@@ -386,10 +593,25 @@ const I18N = {
     "skip":"Перейти к основному содержанию",
     "nav.cv":"Резюме","nav.projects":"Проекты",
     "name":"Александр Астафьев","title":"Инженер-программист",
+    "facts.location":"Локация","facts.locationVal":"Бангкок, Таиланд",
+    "facts.mode":"Формат","facts.modeVal":"Удалённо",
+    "facts.now":"Сейчас",
     "cta.pdf":"Скачать PDF",
     "summary.h":"О себе",
     "summary":"Инженер-программист оборудования и специалист по системам управления с опытом 10+ лет интеграции сетевых устройств от различных производителей и техподдержки команд, занимающихся их настройкой и эксплуатацией. Диагностирует неисправности на стыке оборудования, сетей и программного обеспечения, использует API производителей и превращает технические решения в понятные системы для клиентов и партнеров-интеграторов. Применяет опыт работы с корпоративными AV/UC-системами и управлением оборудованием в задачах интеграции сетевых продуктов и технической поддержки партнеров.",
     "c.email":"Email",
+    "results.h":"Ключевые результаты","results.years":" лет",
+    "results.1":"в интеграции сетевых устройств",
+    "results.2":"комнат в единой системе управления",
+    "results.3":"время пусконаладки, экономия 3 инженер-часа на запуск",
+    "results.4":"конфигураций команд устройств в AVCommander",
+    "fig1.label":"Рис. 1","fig1.title":"Хронология карьеры",
+    "fig1.caption":"На графике — университет и три работодателя. Инженерное образование завершено в 2012 году, в интеграции сетевых устройств и системах управления работаю с 2016 года. Между местами работы перерывов не было.",
+    "lane.edu":"Политех","lane.astronis":"Астронис","lane.cesca":"Ческа","now":"Сейчас",
+    "fig2.label":"Рис. 2","fig2.title":"Время реакции на инцидент, до и после","fig2.unit":"Часы, линейная шкала",
+    "fig2.g1":"Удалённая диагностика","fig2.g1s":"с 2 часов до 1 часа",
+    "before":"До","after":"После",
+    "fig2.caption":"Скрипты удалённой диагностики сократили среднее время реакции на инцидент с 2 часов до 1 часа.",
     "skills.title":"Ключевые навыки",
     "skills.1.t":"Языки","skills.1.d":"JavaScript, Swift (SwiftUI), Bash",
     "skills.2.t":"Протоколы и стандарты","skills.2.d":"REST API, WebSocket, TCP/IP, VISCA, PJLink, Dante, multicast, QoS",
@@ -443,13 +665,60 @@ function applyLang(lang){
     : 'Alex Astafew | Application Engineer';
   langBtn.textContent = lang === 'ru' ? 'EN' : 'RU';
   langBtn.setAttribute('aria-pressed', String(lang === 'ru'));
-
   document.querySelectorAll('a[href*="drive.google.com"]').forEach(a => { a.href = PDFS[lang]; });
   const url = new URL(location.href);
   if (lang === 'ru') url.searchParams.set('lang','ru'); else url.searchParams.delete('lang');
   history.replaceState(null, '', url);
+  // длительности в таймлайне
+  refreshDurations(lang);
 }
 langBtn.addEventListener('click', () => applyLang(currentLang === 'ru' ? 'en' : 'ru'));
+
+/* ---------- durations / timeline ---------- */
+var e=e=>e.y*12+(e.m-1),t=()=>{let e=new Date;return{y:e.getFullYear(),m:e.getMonth()+1}};
+function n(e){let t=[...e.matchAll(/(\d{2})\/(\d{4})/g)];if(!t.length)throw Error(`Unparseable experience period: ${e}`);return{start:{y:Number(t[0][2]),m:Number(t[0][1])},end:t[1]?{y:Number(t[1][2]),m:Number(t[1][1])}:null}}
+function r(e){let t=[...e.matchAll(/(\d{4})/g)].map(e=>Number(e[1]));return{startYear:Math.min(...t),endYear:Math.max(...t)}}
+var i=(t,n)=>e(n)-e(t),a=(e,t)=>Math.max(3,i(e,t));
+function o(r,a=t()){let o=r.map(e=>n(e.period).start).reduce((t,n)=>e(t)<=e(n)?t:n);return Math.floor(i(o,a)/12)}
+var s=e=>{let t=e%10,n=e%100;return t===1&&n!==11?`${e} год`:t>=2&&t<=4&&(n<12||n>14)?`${e} года`:`${e} лет`};
+function c(e,t){let n=Math.floor(e/12),r=e%12;return t===`ru`?n&&r?`${n} г ${r} мес`:n?s(n):`${r} мес`:n&&r?`${n}y ${r}m`:n?`${n}y`:`${r}m`}
+function u(e,r){let{start:o,end:s}=n(e.period);return c(s?i(o,s):a(o,t()),r)}
+function d(e,t){return t===`ru`?s(e).replace(String(e),`${e}+`):`${e}+ ${e===1?`year`:`years`}`}
+
+function refreshDurations(lang){
+  document.querySelectorAll('[data-rig-dur]').forEach(el=>{
+    const p = el.dataset.rigDur;
+    if (p) el.textContent = u({period:p}, lang);
+  });
+  document.querySelectorAll('[data-rig-uptime]').forEach(el=>{
+    const p = el.dataset.rigUptime;
+    if (p){ const {start} = n(p); el.textContent = d(Math.floor(i(start, t())/12), lang); }
+  });
+}
+
+function l(o,s,l,u){let d=t(),f=s.map(e=>r(e.period)),p={y:Math.min(...f.map(e=>e.startYear)),m:1},m={y:Math.max(...f.map(e=>e.endYear)),m:1},h=o.map((e,t)=>({channel:t+1,label:e.company,...n(e.period)})),g={y:Math.min(...h.map(e=>e.start.y)),m:1},_=i(g,d),v=e=>i(g,e)/_*100,y=(t,n,r,o,s)=>{let l=e(r)<e(g),f=l?0:v(r),p=v(o??d)-f,m=c(o?i(r,o):a(r,d),u);return{kind:t,channel:s,label:n,left:f,width:p,duration:l?`${m}, ${u===`ru`?`с`:`from`} ${r.y}`:m,clipped:l,durAnchor:f>=35?`start`:`end`,running:o===null}},b=[y(`edu`,l,p,m),...h.slice().reverse().map(e=>y(`job`,e.label,e.start,e.end,e.channel))],x=[];for(let e=g.y;e<=d.y;e++)x.push({year:e,left:v({y:e,m:1})});return{lanes:b,ticks:x,running:b.some(e=>e.running)}}
+
+function renderTimeline(lang){
+  const tEl=document.querySelector(`[data-wf-plot]`),rEl=document.querySelector(`[data-rig-timeline]`);
+  if(!tEl||!rEl?.textContent) return;
+  const {experience:n,education:i,eduLabel:a}=JSON.parse(rEl.textContent),s=l(n,i,a,lang);
+  document.querySelectorAll(`[data-rig-years]`).forEach(e=>{e.textContent=`${o(n,t())}+`});
+  const c=tEl.querySelectorAll(`[data-wf-lane]`);
+  s.lanes.forEach((t,n)=>{let r=c[n]?.querySelector(`[data-wf-bar]`),i2=c[n]?.querySelector(`[data-wf-dur]`);!r||!i2||(r.style.left=`${t.left.toFixed(2)}%`,r.style.width=`${t.width.toFixed(2)}%`,i2.textContent=t.duration,i2.classList.toggle(`at-start`,t.durAnchor===`start`),i2.classList.toggle(`at-end`,t.durAnchor===`end`),i2.style.left=`${(t.durAnchor===`start`?t.left:t.left+t.width).toFixed(2)}%`)});
+}
+
+/* ---------- count-up ---------- */
+function countUp(){
+  if (window.matchMedia(`(prefers-reduced-motion: reduce)`).matches) return;
+  document.querySelectorAll(`[data-rig-count]`).forEach(el=>{
+    let txt=el.textContent??``,n=txt.match(/^(\D*?)(\d[\d,\s\u00a0]*)(\D*)$/);
+    if(!n) return; let[,r,i,a]=n,o=Number(i.replace(/[^\d]/g,``));
+    if(!Number.isFinite(o)||o===0) return;
+    let s=i.includes(`,`)?`,`:/[\s\u00a0]/.test(i)?`\xA0`:``,c=e=>s?String(e).replace(/\B(?=(\d{3})+(?!\d))/g,s):String(e),l=performance.now(),
+    u=n=>{let i=Math.min(1,Math.max(0,(n-l-120)/440)),s=1-(1-i)**3;el.textContent=i<1?`${r}${c(Math.round(o*s))}${a}`:txt,i<1&&requestAnimationFrame(u)};
+    el.textContent=`${r}${c(0)}${a}`,requestAnimationFrame(u);
+  });
+}
 
 document.addEventListener('DOMContentLoaded', () => {
   const btn = document.querySelector('[data-theme-toggle]');
@@ -459,6 +728,8 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.setAttribute('aria-pressed', String(isDark));
   });
   applyLang(currentLang);
+  renderTimeline(currentLang);
+  countUp();
 
   const y = new Date().getFullYear();
   const yEl = document.getElementById('year');
